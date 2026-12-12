@@ -110,10 +110,8 @@ nominal position, the <strong>deviation</strong> of the feature. Every pair of f
 has a <strong>gap</strong>: the rigid displacement of one feature relative to the other that the contact allows.
 Both are small displacements, written as a 4×4 homogeneous matrix close to the identity:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{M} = \mathbf{I} + u\,\mathbf{E}_1 + v\,\mathbf{E}_2 + w\,\mathbf{E}_3
-  + \alpha\,\mathbf{E}_4 + \beta\,\mathbf{E}_5 + \gamma\,\mathbf{E}_6 ,
-\]</div>
+\[\mathbf{M} = \mathbf{I} + u\,\mathbf{E}_1 + v\,\mathbf{E}_2 + w\,\mathbf{E}_3
+  + \alpha\,\mathbf{E}_4 + \beta\,\mathbf{E}_5 + \gamma\,\mathbf{E}_6 ,\]</div>
 <p>where <span class="math notranslate nohighlight">\(u, v, w\)</span> are translations along the local <span class="math notranslate nohighlight">\(x, y, z\)</span> axes of the feature, <span class="math notranslate nohighlight">\(\alpha,
 \beta, \gamma\)</span> are rotations about them and <span class="math notranslate nohighlight">\(\mathbf{E}_k\)</span> are the generators of
 <code class="docutils literal notranslate"><span class="pre">otaf.constants.BASIS_DICT</span></code>. The variables are called <code class="docutils literal notranslate"><span class="pre">u_d_&lt;k&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_d_&lt;k&gt;</span></code>, … for
@@ -128,17 +126,13 @@ study). The gaps <span class="math notranslate nohighlight">\(\mathbf{g}\)</span
 <p>A compatibility loop follows a closed chain of the assembly: from a point of a part to a feature
 of the same part, through a contact to the next part, and so on until it comes back. Going once around, the product of the matrices must be the identity:</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{T}_1\,\mathbf{D}_1\,\mathbf{G}_1\,\mathbf{D}_2^{-1}\,\mathbf{T}_2 \cdots = \mathbf{I},
-\]</div>
+\[\mathbf{T}_1\,\mathbf{D}_1\,\mathbf{G}_1\,\mathbf{D}_2^{-1}\,\mathbf{T}_2 \cdots = \mathbf{I},\]</div>
 <p>with <span class="math notranslate nohighlight">\(\mathbf{T}\)</span> the nominal transforms inside a part, <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> the deviations of
 the features and <span class="math notranslate nohighlight">\(\mathbf{G}\)</span> the gaps (see <a class="reference internal" href="input_format.html"><span class="doc">Input format of the assembly dictionary</span></a> for the loop syntax). Expanding to first order in the small
 variables (<code class="docutils literal notranslate"><span class="pre">FirstOrderMatrixExpansion</span></code>; products of two small terms are dropped) gives one set of
 linear equations per loop,</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{A}_{\mathrm{eq}}^{d}\,\mathbf{d} + \mathbf{A}_{\mathrm{eq}}^{g}\,\mathbf{g} + \mathbf{k}_{\mathrm{eq}} = \mathbf{0},
-\]</div>
+\[\mathbf{A}_{\mathrm{eq}}^{d}\,\mathbf{d} + \mathbf{A}_{\mathrm{eq}}^{g}\,\mathbf{g} + \mathbf{k}_{\mathrm{eq}} = \mathbf{0},\]</div>
 <p>where <span class="math notranslate nohighlight">\(\mathbf{k}_{\mathrm{eq}}\)</span> collects what the nominal geometry contributes (for instance the
 nominal clearance). These are the attributes <code class="docutils literal notranslate"><span class="pre">A_eq_Def</span></code>, <code class="docutils literal notranslate"><span class="pre">A_eq_Gap</span></code> and <code class="docutils literal notranslate"><span class="pre">K_eq</span></code> of
 <code class="docutils literal notranslate"><span class="pre">SystemOfConstraintsAssemblyModel</span></code>. For given deviations, these equalities usually leave
@@ -153,29 +147,21 @@ expressed by requiring that the two facing features do not overlap at the places
 (the segment ends in 2D, the convex polygon in 3D). For each pair, the displacement of the
 point of one plane relative to the other, along the common normal, must not be negative:</p>
 <div class="math notranslate nohighlight">
-\[
-n_i(\mathbf{d}, \mathbf{g}) = \mathbf{b}_i^{d}\,\mathbf{d} + \mathbf{b}_i^{g}\,\mathbf{g} + k_i \ge 0 .
-\]</div>
+\[n_i(\mathbf{d}, \mathbf{g}) = \mathbf{b}_i^{d}\,\mathbf{d} + \mathbf{b}_i^{g}\,\mathbf{g} + k_i \ge 0 .\]</div>
 <p>It is linear, so a point of the overlap region cannot be more constraining than the vertices:
 checking the vertices is sufficient for planes.</p>
 <p><strong>Cylinders.</strong> A pin in a hole is paired at the two ends of the axial overlap of the two cylinders.
 In the cross-section there, the axis of the pin is offset from the axis of the hole by
 <span class="math notranslate nohighlight">\((y, z)\)</span>, a linear function of <span class="math notranslate nohighlight">\(\mathbf{d}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{g}\)</span>. The pin does not touch the hole if</p>
 <div class="math notranslate nohighlight">
-\[
-\sqrt{y^2 + z^2} \le c, \qquad c = R_{\mathrm{hole}} - R_{\mathrm{pin}}
-  \;(+\; \tfrac{1}{2}(d_{\mathrm{hole}} - d_{\mathrm{pin}}) \text{ with diameter deviations}),
-\]</div>
+\[\sqrt{y^2 + z^2} \le c, \qquad c = R_{\mathrm{hole}} - R_{\mathrm{pin}}
+  \;(+\; \tfrac{1}{2}(d_{\mathrm{hole}} - d_{\mathrm{pin}}) \text{ with diameter deviations}),\]</div>
 <p>the radial clearance <span class="math notranslate nohighlight">\(c\)</span>. This is not linear. It is replaced by <span class="math notranslate nohighlight">\(N\)</span> half-planes (see below):</p>
 <div class="math notranslate nohighlight">
-\[
-r_f\,c - (y\cos\theta_k + z\sin\theta_k) \ge 0, \qquad \theta_k = \frac{2\pi k}{N}, \quad k = 0, \dots, N-1 .
-\]</div>
+\[r_f\,c - (y\cos\theta_k + z\sin\theta_k) \ge 0, \qquad \theta_k = \frac{2\pi k}{N}, \quad k = 0, \dots, N-1 .\]</div>
 <p>All the conditions are collected as</p>
 <div class="math notranslate nohighlight">
-\[
-\mathbf{A}_{\mathrm{ub}}^{d}\,\mathbf{d} + \mathbf{A}_{\mathrm{ub}}^{g}\,\mathbf{g} + \mathbf{k}_{\mathrm{ub}} \ge \mathbf{0}.
-\]</div>
+\[\mathbf{A}_{\mathrm{ub}}^{d}\,\mathbf{d} + \mathbf{A}_{\mathrm{ub}}^{g}\,\mathbf{g} + \mathbf{k}_{\mathrm{ub}} \ge \mathbf{0}.\]</div>
 <p>In the interface conditions the deviations enter only through the diameters of cylinders
 (<code class="docutils literal notranslate"><span class="pre">DIAMETER_DEVIATION</span></code>, variables <code class="docutils literal notranslate"><span class="pre">d_d_&lt;k&gt;</span></code>); the position and orientation deviations act through the
 loops above. For the planes of the pocket example, <span class="math notranslate nohighlight">\(\mathbf{A}_{\mathrm{ub}}^{d}\)</span> is zero.</p>
@@ -187,15 +173,13 @@ all the inequalities. Asking for this directly gives a feasibility problem that 
 OTAF adds one variable, the <strong>slack</strong> <span class="math notranslate nohighlight">\(s\)</span>, to every inequality and maximizes it
 (<code class="docutils literal notranslate"><span class="pre">SystemOfConstraintsAssemblyModel.embedOptimizationVariable</span></code>):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-s^\star(\mathbf{d}) = \max_{\mathbf{g},\, s} \; s
+\[\begin{split}s^\star(\mathbf{d}) = \max_{\mathbf{g},\, s} \; s
 \quad\text{subject to}\quad
 \begin{cases}
 \mathbf{A}_{\mathrm{eq}}^{g}\,\mathbf{g} = -\mathbf{A}_{\mathrm{eq}}^{d}\,\mathbf{d} - \mathbf{k}_{\mathrm{eq}},\\[2pt]
 \mathbf{A}_{\mathrm{ub}}^{g}\,\mathbf{g} + \mathbf{A}_{\mathrm{ub}}^{d}\,\mathbf{d} + \mathbf{k}_{\mathrm{ub}} - s\,\mathbf{1} \ge \mathbf{0},\\[2pt]
 \mathbf{g}_{\min} \le \mathbf{g} \le \mathbf{g}_{\max}.
-\end{cases}
-\end{split}\]</div>
+\end{cases}\end{split}\]</div>
 <p>Equivalently, <span class="math notranslate nohighlight">\(s^\star\)</span> is the best achievable value, over the gaps, of the <strong>smallest margin</strong>
 among all the interface conditions. Reading it:</p>
 <ul class="simple">
@@ -215,9 +199,7 @@ models. It is solved with <code class="docutils literal notranslate"><span class
 <span class="math notranslate nohighlight">\(\mathbf{d}\)</span>, so it is a <strong>concave, piecewise linear</strong> function of the deviations. The probability of failure of the
 assembly is</p>
 <div class="math notranslate nohighlight">
-\[
-P_f = \mathbb{P}\bigl(s^\star(\mathbf{D}) &lt; 0\bigr),
-\]</div>
+\[P_f = \mathbb{P}\bigl(s^\star(\mathbf{D}) &lt; 0\bigr),\]</div>
 <p>for random deviations <span class="math notranslate nohighlight">\(\mathbf{D}\)</span>. As an example, for the 2D pocket of <a class="reference internal" href="input_format.html"><span class="doc">Input format of the assembly dictionary</span></a>
 the slack of the nominal assembly is exactly half the clearance, <span class="math notranslate nohighlight">\(s^\star = (X_2 - X_1)/2\)</span>,
 and <code class="docutils literal notranslate"><span class="pre">tests/test_physical_invariants.py</span></code> checks that identity on random samples.</p>

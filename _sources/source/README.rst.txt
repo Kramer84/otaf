@@ -73,17 +73,17 @@ system’s geometric compensation capacity, signaling an assembly failure.
 Built With
 ~~~~~~~~~~
 
--  **Core Mathematics & Symbols:** `NumPy <https://numpy.org/>`__,
-   `SciPy <https://scipy.org/>`__, `SymPy <https://www.sympy.org/>`__
--  **Uncertainty Quantification:**
-   `OpenTURNS <https://openturns.github.io/www/>`__
--  **Execution & Parallelization:**
-   `Joblib <https://joblib.readthedocs.io/>`__
--  **Type Integrity Checking:**
-   `Beartype <https://github.com/beartype/beartype>`__
--  **3D Mesh Rendering & Visualization:**
-   `Trimesh <https://github.com/mikedh/trimesh>`__,
-   `Pytransform3d <https://github.com/dfki-ric/pytransform3d>`__
+- **Core Mathematics & Symbols:** `NumPy <https://numpy.org/>`__,
+  `SciPy <https://scipy.org/>`__, `SymPy <https://www.sympy.org/>`__
+- **Uncertainty Quantification:**
+  `OpenTURNS <https://openturns.github.io/www/>`__
+- **Execution & Parallelization:**
+  `Joblib <https://joblib.readthedocs.io/>`__
+- **Type Integrity Checking:**
+  `Beartype <https://github.com/beartype/beartype>`__
+- **3D Mesh Rendering & Visualization:**
+  `Trimesh <https://github.com/mikedh/trimesh>`__,
+  `Pytransform3d <https://github.com/dfki-ric/pytransform3d>`__
 
 .. raw:: html
 
@@ -226,39 +226,38 @@ present on your local system:
 Framework Assumptions & Capabilities
 ------------------------------------
 
--  **Dual Probabilistic Scope:** Natively handles classical statistical
-   tolerance analyses using fixed vectors of random standard
-   distributions. For advanced reliability workflows, it supports
-   epistemic uncertainty methods (imprecise probabilities) to trace
-   upper and lower response envelopes (probability-boxes) by altering
-   standard deviation allocations (:math:`\lambda`-spaces) and internal
-   variable correlations.
--  **Rigid Variational Modeling:** Analysis is strictly bounded to rigid
-   transformations (translations and rotations). Non-rigid parameters,
-   micro-deformations, thermal growth, and volumetric stress changes are
-   excluded.
--  **Manual Feature Injections:** Custom operational requirements or
-   functional conditions can be injected manually into the optimization
-   queue as additional independent vector loops.
--  **Computational Scaling & Surrogates:** Standard Monte Carlo studies
-   (:math:`10^6` trials) scale efficiently through the linear
-   programming backend and typically complete in under an hour via
-   ``joblib`` parallel processing. The neural network-based surrogate
-   modeling package (``otaf.surrogate``) is explicitly optimized to
-   mitigate calculation bottlenecks encountered during extensive
-   multi-dimensional optimization loops within imprecise probability
-   space exploration.
--  **Cylinder–cylinder joints:** Pin/hole joints are generated
-   automatically, with optional diameter deviations
-   (``"DIAMETER_DEVIATION": True`` on a cylinder) and a choice of
-   polygon for the circular clearance zone
-   (``InterfaceLoopHandling(..., linearization=otaf.geometry.LinearizationStrategy.INSCRIBED)``).
-   The automatic two-plates/four-pins model
-   (``otaf.example_models.model4_auto``) gives the same results as the
-   hand-coded 50-DOF reference model, sample by sample. The 30-DOF model
-   (``model3``), a re-implementation of Dumas (2014) with its own
-   parametrization, is hand-coded. Plane–cylinder contacts are not
-   supported yet.
+- **Dual Probabilistic Scope:** Natively handles classical statistical
+  tolerance analyses using fixed vectors of random standard
+  distributions. For advanced reliability workflows, it supports
+  epistemic uncertainty methods (imprecise probabilities) to trace upper
+  and lower response envelopes (probability-boxes) by altering standard
+  deviation allocations (:math:`\lambda`-spaces) and internal variable
+  correlations.
+- **Rigid Variational Modeling:** Analysis is strictly bounded to rigid
+  transformations (translations and rotations). Non-rigid parameters,
+  micro-deformations, thermal growth, and volumetric stress changes are
+  excluded.
+- **Manual Feature Injections:** Custom operational requirements or
+  functional conditions can be injected manually into the optimization
+  queue as additional independent vector loops.
+- **Computational Scaling & Surrogates:** Standard Monte Carlo studies
+  (:math:`10^6` trials) scale efficiently through the linear programming
+  backend and typically complete in under an hour via ``joblib``
+  parallel processing. The neural network-based surrogate modeling
+  package (``otaf.surrogate``) is explicitly optimized to mitigate
+  calculation bottlenecks encountered during extensive multi-dimensional
+  optimization loops within imprecise probability space exploration.
+- **Cylinder–cylinder joints:** Pin/hole joints are generated
+  automatically, with optional diameter deviations
+  (``"DIAMETER_DEVIATION": True`` on a cylinder) and a choice of polygon
+  for the circular clearance zone
+  (``InterfaceLoopHandling(..., linearization=otaf.geometry.LinearizationStrategy.INSCRIBED)``).
+  The automatic two-plates/four-pins model
+  (``otaf.example_models.model4_auto``) gives the same results as the
+  hand-coded 50-DOF reference model, sample by sample. The 30-DOF model
+  (``model3``), a re-implementation of Dumas (2014) with its own
+  parametrization, is hand-coded. Plane–cylinder contacts are not
+  supported yet.
 
 Roadmap
 -------
@@ -268,22 +267,22 @@ Torsor-based matrix allocations. The active development roadmap targets
 upgrading automated generation paths to bridge research theory with
 production-grade CAD ecosystems:
 
--  ☐ **Graph-Theoretic Topology Engines:** Implement automated
-   closed-loop kinematic path detection using topological graph theory
-   to eliminate manual loop configurations.
--  ☐ **Generalized Surface Joint Parsers:** Abstract boundary interface
-   mechanics to support direct geometric contact extraction across
-   arbitrary matching surface normals.
--  ☐ **Intrinsic Dimension Variability:** Support intrinsic component
-   variance tracking (e.g., individual part radius changes) as
-   stochastically independent parameters alongside rigid-body
-   displacement profiles.
--  ☐ **Part-Internal Joint Tracking:** Enable the generation of isolated
-   clearance loops for interdependent matching surfaces residing
-   entirely inside a single complex physical part.
--  ☐ **CAD Ecosystem Integration:** Develop open APIs to directly
-   extract geometric coordinates and surface topology bounds from modern
-   open CAD formats.
+- ☐ **Graph-Theoretic Topology Engines:** Implement automated
+  closed-loop kinematic path detection using topological graph theory to
+  eliminate manual loop configurations.
+- ☐ **Generalized Surface Joint Parsers:** Abstract boundary interface
+  mechanics to support direct geometric contact extraction across
+  arbitrary matching surface normals.
+- ☐ **Intrinsic Dimension Variability:** Support intrinsic component
+  variance tracking (e.g., individual part radius changes) as
+  stochastically independent parameters alongside rigid-body
+  displacement profiles.
+- ☐ **Part-Internal Joint Tracking:** Enable the generation of isolated
+  clearance loops for interdependent matching surfaces residing entirely
+  inside a single complex physical part.
+- ☐ **CAD Ecosystem Integration:** Develop open APIs to directly extract
+  geometric coordinates and surface topology bounds from modern open CAD
+  formats.
 
 Contributing
 ------------
@@ -332,53 +331,53 @@ uncertainty frameworks. To study the underlying principles of
 statistical tolerance analysis, statistical process control, and
 imprecise probabilities, explore the following foundation references:
 
--  **Over-Constrained System Foundations**
+- **Over-Constrained System Foundations**
 
-   -  *Citation:* Dumas, A. (2014). *Développement de méthodes
-      probabilistes pour l’analyse des tolérances des systèmes
-      mécaniques sur-contraints* (Doctoral dissertation, École nationale
-      supérieure d’arts et métiers - ENSAM).
-   -  *Links:* `[HAL Open Access
-      Archive] <https://tel.archives-ouvertes.fr/tel-01177079>`__ \|
-      Copy ID: ``tel-01177079``
+  - *Citation:* Dumas, A. (2014). *Développement de méthodes
+    probabilistes pour l’analyse des tolérances des systèmes mécaniques
+    sur-contraints* (Doctoral dissertation, École nationale supérieure
+    d’arts et métiers - ENSAM).
+  - *Links:* `[HAL Open Access
+    Archive] <https://tel.archives-ouvertes.fr/tel-01177079>`__ \| Copy
+    ID: ``tel-01177079``
 
--  **Quantified Constraint Satisfaction & Convex Hulls**
+- **Quantified Constraint Satisfaction & Convex Hulls**
 
-   -  *Citation:* Dantan, J.-Y., & Qureshi, A.-J. (2009). Worst-case and
-      statistical tolerance analysis based on quantified constraint
-      satisfaction problems and Monte Carlo simulation. *Computer-Aided
-      Design*, 41(1), 1–12.
-   -  *Links:* `[Resolve via
-      DOI] <https://doi.org/10.1016/j.cad.2008.11.003>`__ \| Copy DOI:
-      ``10.1016/j.cad.2008.11.003``
+  - *Citation:* Dantan, J.-Y., & Qureshi, A.-J. (2009). Worst-case and
+    statistical tolerance analysis based on quantified constraint
+    satisfaction problems and Monte Carlo simulation. *Computer-Aided
+    Design*, 41(1), 1–12.
+  - *Links:* `[Resolve via
+    DOI] <https://doi.org/10.1016/j.cad.2008.11.003>`__ \| Copy DOI:
+    ``10.1016/j.cad.2008.11.003``
 
--  **Advanced Probability-Based Tolerance Analysis (APTA Framework)**
+- **Advanced Probability-Based Tolerance Analysis (APTA Framework)**
 
-   -  *Citation:* Gayton, N., Beaucaire, P., Bourinet, J.-M., Duc, E.,
-      Lemaire, M., & Gauvrit, L. (2011). APTA: advanced
-      probability-based tolerance analysis of products. *Mécanique &
-      Industries*, 12(2), 71–85.
-   -  *Links:* `[Resolve via
-      DOI] <https://doi.org/10.1051/meca/2011014>`__ \| Copy DOI:
-      ``10.1051/meca/2011014``
+  - *Citation:* Gayton, N., Beaucaire, P., Bourinet, J.-M., Duc, E.,
+    Lemaire, M., & Gauvrit, L. (2011). APTA: advanced probability-based
+    tolerance analysis of products. *Mécanique & Industries*, 12(2),
+    71–85.
+  - *Links:* `[Resolve via
+    DOI] <https://doi.org/10.1051/meca/2011014>`__ \| Copy DOI:
+    ``10.1051/meca/2011014``
 
--  **Imprecise Probabilities in Structural Mechanics**
+- **Imprecise Probabilities in Structural Mechanics**
 
-   -  *Citation:* Beer, M., Ferson, S., & Kreinovich, V. (2013).
-      Imprecise probabilities in engineering analyses. *Mechanical
-      Systems and Signal Processing*, 37(1-2), 4–29.
-   -  *Links:* `[Resolve via
-      DOI] <https://doi.org/10.1016/j.ymssp.2013.01.024>`__ \| Copy DOI:
-      ``10.1016/j.ymssp.2013.01.024``
+  - *Citation:* Beer, M., Ferson, S., & Kreinovich, V. (2013). Imprecise
+    probabilities in engineering analyses. *Mechanical Systems and
+    Signal Processing*, 37(1-2), 4–29.
+  - *Links:* `[Resolve via
+    DOI] <https://doi.org/10.1016/j.ymssp.2013.01.024>`__ \| Copy DOI:
+    ``10.1016/j.ymssp.2013.01.024``
 
--  **Epistemic Tolerance Representation Under Indeterminacy**
+- **Epistemic Tolerance Representation Under Indeterminacy**
 
-   -  *Citation:* Simády, K. A., Beaurepaire, P., & Gayton, N. (2023).
-      Imprecise Probabilities as an Answer to the Indeterminacy Inherent
-      to Mechanical Tolerances. *Proceedings of EURODYN 2023*, 377–390.
-   -  *Links:* `[Resolve via
-      DOI] <https://doi.org/10.7712/120223.10344.19792>`__ \| Copy DOI:
-      ``10.7712/120223.10344.19792``
+  - *Citation:* Simády, K. A., Beaurepaire, P., & Gayton, N. (2023).
+    Imprecise Probabilities as an Answer to the Indeterminacy Inherent
+    to Mechanical Tolerances. *Proceedings of EURODYN 2023*, 377–390.
+  - *Links:* `[Resolve via
+    DOI] <https://doi.org/10.7712/120223.10344.19792>`__ \| Copy DOI:
+    ``10.7712/120223.10344.19792``
 
 --------------
 
