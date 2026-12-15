@@ -110,3 +110,13 @@ markers = [
     "slow: takes more than a few seconds (model construction, small Monte Carlo runs)",
     "gpu: needs torch and/or a GPU; never run in CI or on small machines",
 ]
+
+# LOCAL (GTX 1070, compute capability 6.1): the default torch wheel (cu132) has no kernels for it.
+# Do not commit this block.
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

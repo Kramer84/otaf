@@ -1,6 +1,6 @@
 # Can a neural surrogate learn the true slack of Example 1?
 
-Date: 2026-11-06. Code: `/home/kramer84/otaf`, branch `thesis-final-rerun`, uncommitted. **The thesis must not be changed from this work without the author's decision.**
+Date: 2026-11-06. Code: `/home/kramer84/Projects/otaf`, branch `thesis-final-rerun`, uncommitted. **The thesis must not be changed from this work without the author's decision.**
 
 ## Answer
 
@@ -206,10 +206,10 @@ So the recommended surrogate on 2 CPU threads is about 18,000x faster than the L
 
 ReLU, hidden 16-8-4, credal mixture with stds x1.35, 200,000 points, 60/40 split, MSE, AdamW without weight decay, learning rate 2e-3 cosine to 1e-6, batch 4096, 40,000 steps, no R2 stop, no clamp. Select on validation MSE. Selected checkpoint: `ckpt/F_relu16_credal_200k_s2.pth`.
 
-From `/home/kramer84/otaf/scripts` (existing results are skipped, so move `results/` and `ckpt/` aside to retrain):
+From `/home/kramer84/Projects/otaf/scripts` (existing results are skipped, so move `results/` and `ckpt/` aside to retrain):
 
 ```bash
-P=/home/kramer84/otaf/.venv/bin/python
+P=/home/kramer84/Projects/otaf/.venv/bin/python
 CAP="systemd-run --user --scope -q -p MemoryMax=12G"
 $CAP $P ex1_surrogate_study/check_lp.py 1500
 $CAP $P ex1_surrogate_study/cf_surfaces.py
