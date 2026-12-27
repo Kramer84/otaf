@@ -35,3 +35,6 @@ jobs:
 
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Used when the secret is set; otherwise trusted publishing.
+          password: ${{ secrets.PYPI_API_TOKEN }}

@@ -250,7 +250,7 @@ def recover_thesis_allocations(name: str) -> dict:
     """
     sys.path.insert(0, str(SCRIPTS))
     import analyze_results
-    from gldpy import GLD
+    from gldpy_gpu import GLD
 
     summary = parse_summary(name)
     csv = SCRIPTS / f"OptimizationResults_{name}.csv"

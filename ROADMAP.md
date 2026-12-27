@@ -86,17 +86,17 @@ Found while writing the pages (docs only in this phase; fixed in Phase 4 unless 
 
 ## Phase 5: Release and validation
 
-- [x] Semantic versioning: the version is defined once (`src/otaf/_version.py`, `otaf.__version__`, read by `pyproject.toml` and `docs/conf.py`); `tests/test_version.py` checks it against the installed metadata, `CITATION.cff` and the top entry of `CHANGELOG.md`. Next release: 0.3.0 (0.2.0 was never tagged or archived).
+- [x] Semantic versioning: the version is defined once (`src/otaf/_version.py`, `otaf.__version__`, read by `pyproject.toml` and `docs/conf.py`); `tests/test_version.py` checks it against the installed metadata, `CITATION.cff` and the top entry of `CHANGELOG.md`. 0.3.0 is the first version meant for PyPI.
 - [x] `CHANGELOG.md` (Keep a Changelog), with the behaviour changes of 0.3.0 in their own section.
 - [ ] Zenodo DOI per release. Ready in the repository: `CITATION.cff` (read by Zenodo when there is no `.zenodo.json`) carries the concept DOI `10.5281/zenodo.14639554`, which always points to the latest version. To do by the author: check that the GitHub–Zenodo integration is enabled for the repository, then tag `v0.3.0` and publish the GitHub release; Zenodo archives it and mints the version DOI. The existing v0.0.1-alpha record says GPL-3.0 while the code is MIT: correct it on Zenodo (the new version takes the license from `CITATION.cff`).
 - [x] Verification report (`docs/guide/verification.md`, `scripts/verification/`, `tests/test_verification.py`): model3 against Dumas (2014), the thesis bounds against the scipy solver at the same allocations, and the regression baselines. Settings (seed, sample size, polygon, linearization) for every case.
 
 Found by the verification report (open):
 
-- [ ] Dumas parameter set 2: OTAF 3.0e-4 (6 failures in 20 000) against 7.96e-4 published (z = -2.5), while set 1 agrees. Rerun with at least 2e5 samples; if it persists, compare the measured-point mapping with Dumas' appendix C term by term.
-- [ ] Thesis Ex1 lower bound: at the allocation returned as the minimum, the true Pf is 3.17e-3 (closed form, 1e6 samples), not 1.65e-3 (surrogate + GLD). The upper bound agrees to 5 %. The true minimum over the credal set can be computed exactly for this 4-DOF model (the slack has a closed form).
-- [ ] Thesis Ex4 upper bound: 8.0e-3 with 4000 samples against 1.19e-2 (z = -2.3); rerun with a larger sample.
-- [ ] Bounds below Pf = 1e-3 (Ex2 lower, Ex4 lower and reduced) need large samples or rare-event methods (subset simulation), on the workstation.
+- [ ] Dumas parameter set 2: 5.50e-4 ± 0.46e-4 (1e6 samples) against 7.96e-4 published, while set 1 agrees. Compare the measured-point mapping with Dumas' appendix C term by term.
+- [x] Thesis Ex1 lower bound: settled by the November 2026 surrogates (3.20e-3, closed form 3.16e-3).
+- [x] Thesis Ex4 upper bound: 1.14e-2 against 1.20e-2 with 5e6 direct samples.
+- [ ] Bounds below Pf = 1e-3 from surrogate + GLD are too low: Ex2 lower (1.6e-4 against 3.1e-4) and Ex4 reduced upper (2.2e-4 against 5.0e-4). Use direct sampling or rare-event methods there.
 
 ## Phase 6: CAD to input dictionary
 

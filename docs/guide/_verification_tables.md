@@ -3,7 +3,7 @@
 (verification-dumas-table)=
 ### Table 1: model3 against Dumas (2014)
 
-Computed on 2026-10-28 with OTAF 0.3.0 (revision `d56bc96`).
+Computed on 2026-12-27 with OTAF 0.3.0 (revision `c5bc69b`).
 
 | Set | Nd | Linearization | Dumas (2014) | OTAF Pf [95 % CI] | Difference | z | Relative to Nd = 60, Dumas / OTAF | N (seed) |
 |---|---|---|---|---|---|---|---|---|
@@ -22,44 +22,44 @@ Computed on 2026-10-28 with OTAF 0.3.0 (revision `d56bc96`).
 (verification-thesis-table)=
 ### Table 2: thesis bounds (surrogate + GLD) against the scipy solver
 
-Computed on 2026-10-28 with OTAF 0.3.0 (revision `d56bc96`).
+Computed on 2026-12-27 with OTAF 0.3.0 (revision `c5bc69b`).
 
 | Summary | Bound | Reference | OTAF Pf [95 % CI] | Difference | z | N (seed) | Linearization |
 |---|---|---|---|---|---|---|---|
-| `model1_4_dof` | min | 1.65e-03 | 3.60e-03 [2.9e-03, 4.5e-03] | +1.95e-03 | +6.8 | 20000 (0) | none (planes only) |
-| `model1_4_dof` | min, closed form | 1.65e-03 | 3.17e-03 [3.1e-03, 3.3e-03] | +1.52e-03 | +37.5 | 1e+06 (0) | none (planes only) |
-| `model1_4_dof` | max | 6.68e-03 | 6.35e-03 [5.3e-03, 7.5e-03] | -3.32e-04 | -0.6 | 20000 (0) | none (planes only) |
-| `model1_4_dof` | max, closed form | 6.68e-03 | 6.38e-03 [6.2e-03, 6.5e-03] | -3.05e-04 | -3.7 | 1e+06 (0) | none (planes only) |
-| `model2_16_dof` | min | 2.54e-04 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | none (planes only) |
-| `model2_16_dof` | max | 1.16e-03 | 1.50e-03 [1.1e-03, 2.1e-03] | +3.36e-04 | +1.4 | 20000 (0) | none (planes only) |
-| `model3_30_dof` | min | 3.13e-02 | 2.95e-02 [2.5e-02, 3.5e-02] | -1.81e-03 | -0.7 | 4000 (0) | circumscribed, 64 sides |
-| `model3_30_dof` | max | 5.76e-02 | 5.55e-02 [4.9e-02, 6.3e-02] | -2.13e-03 | -0.6 | 4000 (0) | circumscribed, 64 sides |
-| `model3_30_dof_reduced` | min | 3.14e-02 | 3.05e-02 [2.6e-02, 3.6e-02] | -8.59e-04 | -0.3 | 4000 (0) | circumscribed, 64 sides |
-| `model3_30_dof_reduced` | max | 5.76e-02 | 5.55e-02 [4.9e-02, 6.3e-02] | -2.13e-03 | -0.6 | 4000 (0) | circumscribed, 64 sides |
-| `model4_50_dof` | min | 5.36e-07 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | circumscribed, 64 sides |
-| `model4_50_dof` | max | 1.19e-02 | 8.00e-03 [5.7e-03, 1.1e-02] | -3.88e-03 | -2.3 | 4000 (0) | circumscribed, 64 sides |
+| `model1_4_dof` | min | 3.20e-03 | 3.60e-03 [2.9e-03, 4.5e-03] | +4.03e-04 | +1.0 | 20000 (0) | none (planes only) |
+| `model1_4_dof` | min, closed form | 3.20e-03 | 3.16e-03 [3.1e-03, 3.3e-03] | -3.58e-05 | -0.6 | 1e+06 (0) | none (planes only) |
+| `model1_4_dof` | max | 6.44e-03 | 6.80e-03 [5.8e-03, 8.0e-03] | +3.59e-04 | +0.6 | 20000 (0) | none (planes only) |
+| `model1_4_dof` | max, closed form | 6.44e-03 | 6.41e-03 [6.3e-03, 6.6e-03] | -3.23e-05 | -0.4 | 1e+06 (0) | none (planes only) |
+| `model2_16_dof` | min | 1.60e-04 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | none (planes only) |
+| `model2_16_dof` | max | 1.09e-03 | 9.50e-04 [6.1e-04, 1.5e-03] | -1.44e-04 | -0.6 | 20000 (0) | none (planes only) |
+| `model3_30_dof` | min | 3.16e-02 | 3.12e-02 [2.6e-02, 3.7e-02] | -3.53e-04 | -0.1 | 4000 (0) | circumscribed, 64 sides |
+| `model3_30_dof` | max | 5.76e-02 | 5.55e-02 [4.9e-02, 6.3e-02] | -2.08e-03 | -0.6 | 4000 (0) | circumscribed, 64 sides |
+| `model3_30_dof_reduced` | min | 3.18e-02 | 2.95e-02 [2.5e-02, 3.5e-02] | -2.33e-03 | -0.8 | 4000 (0) | circumscribed, 64 sides |
+| `model3_30_dof_reduced` | max | 5.76e-02 | 5.55e-02 [4.9e-02, 6.3e-02] | -2.08e-03 | -0.6 | 4000 (0) | circumscribed, 64 sides |
+| `model4_50_dof` | min | 0 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | circumscribed, 64 sides |
+| `model4_50_dof` | max | 1.14e-02 | 8.00e-03 [5.7e-03, 1.1e-02] | -3.36e-03 | -2.0 | 4000 (0) | circumscribed, 64 sides |
 | `model4_50_dof_reduced` | min | 0 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | circumscribed, 64 sides |
-| `model4_50_dof_reduced` | max | 2.01e-05 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | circumscribed, 64 sides |
+| `model4_50_dof_reduced` | max | 2.21e-04 | not rerun: Pf < 0.001: needs far more than a few thousand samples | – | – | – | circumscribed, 64 sides |
 
 (verification-baseline-table)=
 ### Table 3: baseline cases against `plate-capability`
 
-Computed on 2026-10-28 with OTAF 0.3.0 (revision `d56bc96`).
+Computed on 2026-12-27 with OTAF 0.3.0 (revision `c5bc69b`).
 
 | Case | Pf baseline | Pf now | Reclassified samples | max \|Δs\| | Solver failures | N (seed) | Settings |
 |---|---|---|---|---|---|---|---|
-| `model1` | 0.0535 | 0.0535 | 0 | 0 | 0 | 2000 (0) | defaults |
-| `model1_x1.35` | 0.1500 | 0.1500 | 0 | 0 | 0 | 2000 (0) | multiplier=1.35 |
-| `model2` | 0.0520 | 0.0520 | 0 | 0 | 0 | 2000 (0) | defaults |
-| `model2_x1.21` | 0.1420 | 0.1420 | 0 | 0 | 0 | 2000 (0) | multiplier=1.21 |
-| `model2_hF10.0_x1.21` | 0.1455 | 0.1455 | 0 | 0 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.0} |
-| `model2_hF10.24_x1.21` | 0.1415 | 0.1415 | 0 | 0 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.24} |
-| `model2_hF10.3_x1.21` | 0.1415 | 0.1415 | 0 | 0 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.3} |
-| `model2_hF11.0_x1.21` | 0.1325 | 0.1325 | 0 | 0 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 11.0} |
-| `model3` | 0.0575 | 0.0575 | 0 | 0 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
-| `model3_x1.26` | 0.1500 | 0.1500 | 0 | 0 | 0 | 2000 (0) | multiplier=1.26, circle_resolution=64, linearization=circumscribed |
-| `model4` | 0.0540 | 0.0540 | 0 | 0 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
-| `model4_x1.15` | 0.1490 | 0.1490 | 0 | 0 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=circumscribed |
-| `model4_auto` | 0.0335 | 0.0335 | 0 | 0 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
-| `model4_auto_x1.15` | 0.1230 | 0.1230 | 0 | 0 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=circumscribed |
-| `model4_auto_inscribed_x1.15` | 0.1230 | 0.1230 | 0 | 0 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=inscribed, build={'strategy': 'inscribed'} |
+| `model1` | 0.0535 | 0.0535 | 0 | 5.6e-17 | 0 | 2000 (0) | defaults |
+| `model1_x1.35` | 0.1500 | 0.1500 | 0 | 5.6e-17 | 0 | 2000 (0) | multiplier=1.35 |
+| `model2` | 0.0520 | 0.0520 | 0 | 5.6e-17 | 0 | 2000 (0) | defaults |
+| `model2_x1.21` | 0.1420 | 0.1420 | 0 | 5.6e-17 | 0 | 2000 (0) | multiplier=1.21 |
+| `model2_hF10.0_x1.21` | 0.1455 | 0.1455 | 0 | 2.8e-17 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.0} |
+| `model2_hF10.24_x1.21` | 0.1415 | 0.1415 | 0 | 5.6e-17 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.24} |
+| `model2_hF10.3_x1.21` | 0.1415 | 0.1415 | 0 | 5.6e-17 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 10.3} |
+| `model2_hF11.0_x1.21` | 0.1325 | 0.1325 | 0 | 5.6e-17 | 0 | 2000 (0) | multiplier=1.21, build={'hF': 11.0} |
+| `model3` | 0.0575 | 0.0575 | 0 | 2.8e-17 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
+| `model3_x1.26` | 0.1500 | 0.1500 | 0 | 4.2e-17 | 0 | 2000 (0) | multiplier=1.26, circle_resolution=64, linearization=circumscribed |
+| `model4` | 0.0540 | 0.0540 | 0 | 4.9e-17 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
+| `model4_x1.15` | 0.1490 | 0.1490 | 0 | 4.5e-17 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=circumscribed |
+| `model4_auto` | 0.0335 | 0.0335 | 0 | 3.6e-17 | 0 | 2000 (0) | circle_resolution=64, linearization=circumscribed |
+| `model4_auto_x1.15` | 0.1230 | 0.1230 | 0 | 4.2e-17 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=circumscribed |
+| `model4_auto_inscribed_x1.15` | 0.1230 | 0.1230 | 0 | 8.6e-17 | 0 | 2000 (0) | multiplier=1.15, circle_resolution=64, linearization=inscribed, build={'strategy': 'inscribed'} |

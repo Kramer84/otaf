@@ -50,14 +50,15 @@ What agrees:
 
 What does not agree, or is not checked:
 
-- **Parameter set 2** (Dumas: Pf = 7.96 × 10⁻⁴): OTAF finds 6 failures in
-  20 000 samples, 3.0 × 10⁻⁴ [1.4 × 10⁻⁴, 6.5 × 10⁻⁴]. The published value lies
-  outside OTAF's 95 % interval (z = −2.5). Six failures are not enough to
-  conclude, and set 1 agrees. Still, a difference that shows only in the tail
-  would point to a detail of the model (for example a lever arm in the
-  measured-point mapping) rather than to the solver. It is open: settle it with
-  at least 2 × 10⁵ samples (about 15 minutes on one core).
-- **Parameter set 3** (Pf ≈ 4 × 10⁻⁵) needs about 10⁷ samples and is not rerun.
+- **Parameter set 2** (Dumas: Pf = 7.96 × 10⁻⁴): the 20 000 samples of the table
+  give only 6 failures. A separate run with 10⁶ samples (November 2026,
+  `scripts/reference_checks/dumas_model3_pf.py`) gives
+  5.50 × 10⁻⁴ ± 0.46 × 10⁻⁴, about 30 % below the published value. The
+  difference is larger than the Monte Carlo error and is not explained. It shows
+  in the tail, so a detail of the model (for example a lever arm in the
+  measured-point mapping) is a more likely cause than the solver.
+- **Parameter set 3** (Dumas: Pf ≈ 4 × 10⁻⁵): the same separate run gives
+  2.1 × 10⁻⁵ ± 0.9 × 10⁻⁵, also lower.
 
 ## 2. Thesis results
 
@@ -74,26 +75,33 @@ the error of the GLD tail fit and OTAF's Monte Carlo error. Bounds below
 Pf = 10⁻³ cannot be checked with a few thousand samples and are listed as not
 rerun.
 
-- **Example 1 (model1, 4 DOF)**: the slack has a closed form, equal to OTAF's
-  on every sample (`test_model1_slack_is_half_the_analytical_clearance`), so
-  10⁶ samples are cheap.
-  - The upper bound is reproduced to 5 %: 6.38 × 10⁻³ against 6.68 × 10⁻³.
-    With 10⁶ samples even this small difference is significant (z = −3.7); it
-    is the error of the surrogate and of the GLD fit, not of the solver.
-  - **The lower bound is not.** At the allocation the optimizer returned as the
-    minimum, the true Pf is 3.17 × 10⁻³ [3.06, 3.28] × 10⁻³ (closed form, 10⁶
-    samples; the LP with 20 000 samples gives 3.6 × 10⁻³). The summary says
-    1.65 × 10⁻³, so the surrogate + GLD estimate is low by a factor of about 1.9
-    at this point. The true minimum over the credal set is at most
-    3.17 × 10⁻³ but is not computed here.
-- **Example 2 (model2, 16 DOF)**: the upper bound agrees (1.50 × 10⁻³ against
-  1.16 × 10⁻³, z = +1.4). The lower bound, 2.5 × 10⁻⁴, is not rerun.
+The thesis values are those of the final surrogates (November 2026). The larger
+direct runs quoted below were made at that time with `scripts/reference_checks/`;
+they are not repeated by `run_verification.py`.
+
+- **Example 1 (model1, 4 DOF)**: both bounds agree. The slack has a closed form,
+  equal to OTAF's on every sample
+  (`test_model1_slack_is_half_the_analytical_clearance`), so 10⁶ samples are
+  cheap: 3.16 × 10⁻³ against 3.20 × 10⁻³ and 6.41 × 10⁻³ against 6.44 × 10⁻³
+  (|z| < 1).
+- **Example 2 (model2, 16 DOF)**: the upper bound agrees at its allocation
+  (9.5 × 10⁻⁴ against 1.09 × 10⁻³, z = −0.6). **The lower bound does not**: the
+  search by direct computation (`ex2_exact_bounds.py`, 2 × 10⁶ independent
+  samples) gives bounds of 3.1 × 10⁻⁴ and 1.28 × 10⁻³, against 1.6 × 10⁻⁴ and
+  1.09 × 10⁻³ with the surrogate and the GLD fit.
 - **Example 3 (model3, 26 of 30 DOF)**: all four bounds agree (full and reduced
-  runs, |z| ≤ 0.7).
-- **Example 4 (model4, 50 DOF)**: the upper bound, 1.19 × 10⁻², is just
-  outside OTAF's 95 % interval: 8.0 × 10⁻³ [5.7 × 10⁻³, 1.1 × 10⁻²] with 4000
-  samples, z = −2.3. Check it with a larger sample before relying on it. The
-  lower bounds (5.4 × 10⁻⁷, 0 and 2.0 × 10⁻⁵) are not rerun.
+  runs, |z| < 1).
+- **Example 4 (model4, 50 DOF)**: the upper bound, 1.14 × 10⁻², agrees to 6 %
+  with 5 × 10⁶ direct samples at the same allocation (1.20 × 10⁻²,
+  `ex4_bound_points_direct.py`); the 4000 samples of the table are too few to
+  settle it (z = −2.0). **The upper bound of the reduced run is too low**:
+  2.2 × 10⁻⁴, against 5.0 × 10⁻⁴ with 5 × 10⁶ direct samples. The lower bounds
+  are 0 in the summaries; direct sampling finds 1 failure (full) and none
+  (reduced) in 5 × 10⁶ samples.
+
+The remaining differences are at probabilities near or below 10⁻³, where the
+surrogate and the tail of the GLD fit are least accurate. They concern that
+estimate, not the constraint model or the solver.
 
 ## 3. Regression baselines
 
@@ -102,7 +110,7 @@ rerun.
 several face heights of model2), computed by earlier versions of the code. The
 current code is compared with the latest stored baseline sample by sample.
 Every case is reproduced exactly: no sample changes class and the slack does not
-move (max |Δs| = 0). The numerical changes between versions are listed in
+move beyond rounding (max |Δs| < 10⁻¹⁶). The numerical changes between versions are listed in
 `CHANGELOG.md` and in the notes of each baseline.
 
 ## Tables

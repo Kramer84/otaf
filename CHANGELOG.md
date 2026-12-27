@@ -11,11 +11,52 @@ The version is defined once in `src/otaf/_version.py` (`otaf.__version__`);
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-10-28
+## [0.3.0] - 2026-12-27
+
+First release on PyPI (`pip install otaf`), with the verification report of
+`ROADMAP.md` phase 5 (`docs/guide/verification.md`).
+
+### Behaviour changes (read before upgrading)
+
+- **`InterfaceLoopHandling` uses 64 polygon sides by default** instead of 8
+  (`circle_resolution`, also the default of `InterfaceLoopBuilder`): the error
+  on the radial clearance drops from up to 8 % to at most 0.12 %. Models with
+  cylinder contacts that relied on the default get different (more accurate)
+  results and four times as many contact rows; pass `circle_resolution=8` for
+  the former behaviour. Plane-only models are not affected, and every example
+  model passes its resolution explicitly.
+
+### Added
+
+- `otaf.__version__`, single-sourced from `src/otaf/_version.py`; this changelog.
+- Verification report: model3 against Dumas (2014), the thesis bounds against
+  the scipy solver, the regression baselines (`docs/guide/verification.md`,
+  `scripts/verification/`).
+- `model3.sample_multiplier_labels()`: names of the rows and columns of
+  `sample_multiplier` (measured points to feature defects).
+- Tests: invariance to relabelling and loop order, LP vs MILP agreement, nesting
+  of the polygon strategies, the README example.
+- CI on Python 3.14, tests on the built package, and publication to PyPI from a
+  GitHub release (#15).
+
+### Changed
+
+- ruff also checks unused imports and variables, flake8-bugbear and whitespace.
+  Mutable or computed default arguments became `None` or tuples (same values),
+  e.g. `TransformationMatrix(initial=..., final=...)`, the lengths `L` of
+  `model3`/`model4`, `heatmap(cbar_kw=...)`; exceptions raised while handling
+  an `ImportError` now chain it (`raise ... from err`).
+
+### Fixed
+
+- The `surrogate` extra now includes scikit-learn, which `otaf.surrogate`
+  imports (#15).
+- The README usage example called methods that do not exist (#15).
+
+## [0.2.0] - 2026-11-07
 
 Robustness release: the work of `ROADMAP.md` phases 0 to 4 (pull requests #5 to
-#12) and the verification report of phase 5. Results of the thesis examples are
-reproduced by the current code (`docs/guide/verification.md`).
+#12).
 
 ### Behaviour changes (read before upgrading)
 
@@ -71,13 +112,6 @@ Results:
 - `model4`: the largest standard deviation of a plate rotation is the target
   divided by 50 mm (thesis normalization) instead of 37.5 mm: Pf 6.05 % → 5.40 %
   at the default tolerance (#7).
-- **`InterfaceLoopHandling` uses 64 polygon sides by default** instead of 8
-  (`circle_resolution`, also the default of `InterfaceLoopBuilder`): the error
-  on the radial clearance drops from up to 8 % to at most 0.12 %. Models with
-  cylinder contacts that relied on the default get different (more accurate)
-  results and four times as many contact rows; pass `circle_resolution=8` for
-  the former behaviour. Plane-only models are not affected, and every example
-  model passes its resolution explicitly.
 - `model4` evaluated the lower-plate holes at ±l2/2 instead of ±l3/2 (no effect
   with the default l2 = l3, #7).
 
@@ -100,7 +134,6 @@ Solvers and output:
 
 ### Added
 
-- `otaf.__version__`, single-sourced from `src/otaf/_version.py`; this changelog.
 - `otaf.schema`: pydantic models of the input dictionary (`SystemData`, `Part`,
   `Surface`, `ExtentLocal`, `Loops`), `validate_system_data`, JSON schema via
   `SystemData.model_json_schema()` (#11).
@@ -126,16 +159,10 @@ Solvers and output:
 - `otaf.common.set_seed` (NumPy, OpenTURNS and PyTorch at once) and `seed`
   arguments wherever the library samples (#7).
 - User guide (`docs/guide/`): input format, theory, validity and limitations
-  (#9), and a verification report: model3 against Dumas (2014), the thesis
-  bounds against the scipy solver, the regression baselines
-  (`scripts/verification/`).
-- `model3.sample_multiplier_labels()`: names of the rows and columns of
-  `sample_multiplier` (measured points to feature defects).
+  (#9).
 - Tests: golden-master snapshots of the constraint matrices of models 1–4,
   physical invariants, an analytical oracle for `model1`, cylinder interfaces,
-  input validation, solver failures, docs examples; invariance to relabelling
-  and loop order, LP vs MILP agreement, nesting of the polygon strategies;
-  doctests of `src/otaf`; ruff and pytest (Python 3.10 and 3.12) in CI (#5 to
+  input validation, solver failures, docs examples; doctests of `src/otaf`; ruff and pytest (Python 3.10 and 3.12) in CI (#5 to
   #11).
 - `scripts/baselines/`: reference cases and their per-sample slack, to measure
   how much a change moves results (#6).
@@ -143,11 +170,6 @@ Solvers and output:
 ### Changed
 
 - Docstrings in NumPy style throughout, checked by ruff (`D` rules, #9).
-- ruff also checks unused imports and variables, flake8-bugbear and whitespace.
-  Mutable or computed default arguments became `None` or tuples (same values),
-  e.g. `TransformationMatrix(initial=..., final=...)`, the lengths `L` of
-  `model3`/`model4`, `heatmap(cbar_kw=...)`; exceptions raised while handling
-  an `ImportError` now chain it (`raise ... from err`).
 - Reference notebooks aligned with the thesis (parameters, normalized
   credal-set parametrization, seeds); thesis scripts take `--seed` (#7, #8).
 - Before the roadmap work (2025-01 to 2026-06, not recorded change by change):
@@ -172,16 +194,12 @@ Solvers and output:
 - Wrong docstring examples (the median of `[2, 3, 4, 5]` is 3.5, #9).
 - Documentation deployment (`linkify-it-py` missing, #10).
 
-## [0.2.0] - never released
-
-`0.2` was the version string of `main` from 2025-08 to 2026-10. It was never
-tagged or archived on Zenodo; its changes are included in 0.3.0.
-
 ## [0.0.1-alpha] - 2025-01-13
 
 First public snapshot, archived on Zenodo (DOI
 [10.5281/zenodo.14639555](https://doi.org/10.5281/zenodo.14639555)).
 
 [Unreleased]: https://github.com/Kramer84/otaf/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/Kramer84/otaf/compare/v0.0.1-alpha...v0.3.0
+[0.3.0]: https://github.com/Kramer84/otaf/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Kramer84/otaf/compare/v0.0.1-alpha...v0.2.0
 [0.0.1-alpha]: https://github.com/Kramer84/otaf/releases/tag/v0.0.1-alpha
