@@ -25,7 +25,7 @@ class InterfaceLoopHandling:
     def __init__(self,
         assemblyDataProcessor:AssemblyDataProcessor,
         compatibility_loop_handling:CompatibilityLoopHandling,
-        circle_resolution=8,
+        circle_resolution=64,
         linearization: LinearizationStrategy = LinearizationStrategy.CIRCUMSCRIBED):
         """Generate the interface constraints of an assembly.
 
@@ -37,7 +37,8 @@ class InterfaceLoopHandling:
             Compatibility loops (gap matrices are shared with them).
         circle_resolution : int, optional
             Number of facets of the polygon replacing the circular clearance zone
-            of each cylinder pair (default 8).
+            of each cylinder pair (default 64: clearance error at most 0.12 %,
+            see ``docs/guide/limitations.md``).
         linearization : LinearizationStrategy, optional
             Whether that polygon is circumscribed to the circle (default, slightly
             optimistic), inscribed in it (conservative) or in between.
@@ -163,8 +164,8 @@ class InterfaceLoopHandling:
                         gap_matrix_dict[part_id][surface_id].add(gap_matrix_name)
 
         # Step 3: Repopulate missing gap matrices by inverting existing ones
-        for part_id, surfaces in gap_matrix_dict.items():
-            for surface_id, gap_matrices in surfaces.items():
+        for surfaces in gap_matrix_dict.values():
+            for gap_matrices in surfaces.values():
                 for gap_matrix in gap_matrices:
                     parsed = parse_matrix_string(gap_matrix)
                     inverse_gap_matrix = inverse_mstring(gap_matrix)

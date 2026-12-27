@@ -87,8 +87,8 @@ jobs:
           cd "$RUNNER_TEMP"
           venv/bin/python -c "import otaf; otaf.AssemblyDataProcessor; import otaf.example_models, otaf.uncertainty"
           venv/bin/pip install pytest
-          cp -r "$GITHUB_WORKSPACE/tests" wheel-tests
-          venv/bin/python -m pytest wheel-tests -m "not gpu and not slow" --ignore=wheel-tests/test_docs_examples.py # needs docs/
+          cp -r "$GITHUB_WORKSPACE" checkout && rm -r checkout/src
+          venv/bin/python -m pytest checkout/tests -m "not gpu and not slow"
 
       - name: Upload the distributions
         uses: actions/upload-artifact@v7
