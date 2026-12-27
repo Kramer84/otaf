@@ -311,6 +311,20 @@ Distributed under the **MIT License**. See
 ```LICENSE`` <https://github.com/Kramer84/otaf/blob/main/LICENSE>`__ for
 more information.
 
+Citing and Changes
+------------------
+
+Cite OTAF with the metadata of ``CITATION.cff`` (GitHub: “Cite this
+repository”). Every release is archived on Zenodo; the concept DOI
+`10.5281/zenodo.14639554 <https://doi.org/10.5281/zenodo.14639554>`__
+always resolves to the latest version, and each release has its own
+version DOI. The installed version is ``otaf.__version__``.
+
+Changes between versions, including the behaviour changes to check
+before upgrading, are listed in ``CHANGELOG.md``. The comparison of OTAF
+with published results (Dumas, 2014) and with the thesis results is in
+the documentation, *Verification report*.
+
 Contact
 -------
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Validity and limitations &mdash; otaf 0.1 documentation</title>
+  <title>Validity and limitations &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2a229e3d" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -23,7 +23,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="otaf" href="../source/modules.html" />
+    <link rel="next" title="Verification report" href="verification.html" />
     <link rel="prev" title="Input format of the assembly dictionary" href="input_format.html" /> 
 </head>
 
@@ -60,6 +60,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#statistics">Statistics</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -241,7 +242,8 @@ direction, from the apothem (the middle of an edge) to the vertex:</p>
 </table>
 <p>The error acts on the clearance, so for a radial clearance of 0.1 mm the worst-case error of the
 circumscribed polygon is 0.008 mm with 8 sides and 0.0001 mm with 64 sides. The default of
-<code class="docutils literal notranslate"><span class="pre">InterfaceLoopHandling</span></code> is <code class="docutils literal notranslate"><span class="pre">circle_resolution=8</span></code>; the pin models use 64. Choose the resolution so
+<code class="docutils literal notranslate"><span class="pre">InterfaceLoopHandling</span></code> is <code class="docutils literal notranslate"><span class="pre">circle_resolution=64</span></code> (8 before version 0.3.0), as in the pin models.
+Choose the resolution so
 that this error is small against the quantities you want to resolve, and run <code class="docutils literal notranslate"><span class="pre">INSCRIBED</span></code> and
 <code class="docutils literal notranslate"><span class="pre">CIRCUMSCRIBED</span></code> to bracket the failure probability: the first never under-estimates it and the second never
 over-estimates it (see <a class="reference internal" href="theory.html"><span class="doc">Theory: system of constraints and slack variable</span></a>). The more facets, the more rows in the linear program (one set
@@ -280,7 +282,7 @@ modelling code.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="input_format.html" class="btn btn-neutral float-left" title="Input format of the assembly dictionary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../source/modules.html" class="btn btn-neutral float-right" title="otaf" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="verification.html" class="btn btn-neutral float-right" title="Verification report" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

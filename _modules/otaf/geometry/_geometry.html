@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.geometry._geometry &mdash; otaf 0.1 documentation</title>
+  <title>otaf.geometry._geometry &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -291,7 +292,6 @@
 <span class="sd">    """</span>
     <span class="n">vec</span> <span class="o">=</span> <span class="n">pt2</span> <span class="o">-</span> <span class="n">pt1</span>
     <span class="n">vec_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span>
-    <span class="n">const</span> <span class="o">=</span> <span class="n">r</span> <span class="o">*</span> <span class="n">vec_norm</span>
     <span class="n">delta_q1</span> <span class="o">=</span> <span class="n">q</span> <span class="o">-</span> <span class="n">pt1</span>
     <span class="n">delta_q2</span> <span class="o">=</span> <span class="n">q</span> <span class="o">-</span> <span class="n">pt2</span>
     <span class="n">dot1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">delta_q1</span><span class="p">,</span> <span class="n">vec</span><span class="p">)</span>
@@ -695,8 +695,8 @@
 <span class="sd">    Calculate the shortest distance from a point or array of points to a line segment.</span>
 
 <span class="sd">    This function is dimension-agnostic and works for coordinates in any arbitrary</span>
-<span class="sd">    n-dimensional space (e.g., 2D, 3D, etc.). It calculates the true shortest distance </span>
-<span class="sd">    to the segment by clamping the projection factor, preventing it from treating the </span>
+<span class="sd">    n-dimensional space (e.g., 2D, 3D, etc.). It calculates the true shortest distance</span>
+<span class="sd">    to the segment by clamping the projection factor, preventing it from treating the</span>
 <span class="sd">    segment as an infinite line.</span>
 
 <span class="sd">    Parameters</span>
@@ -720,14 +720,14 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The closest point on the line segment is found using vector projection. </span>
-<span class="sd">    For a point vector 'p' relative to the segment start, and a segment vector </span>
+<span class="sd">    The closest point on the line segment is found using vector projection.</span>
+<span class="sd">    For a point vector 'p' relative to the segment start, and a segment vector</span>
 <span class="sd">    ``s``, the projection factor ``t`` is computed as:</span>
 
 <span class="sd">        ``t = dot(p, s) / ||s||^2``</span>
 
-<span class="sd">    By clipping 't' to the interval ``[0.0, 1.0]``, the closest point is strictly </span>
-<span class="sd">    restricted to the line segment boundary. If the start and end points of the </span>
+<span class="sd">    By clipping 't' to the interval ``[0.0, 1.0]``, the closest point is strictly</span>
+<span class="sd">    restricted to the line segment boundary. If the start and end points of the</span>
 <span class="sd">    segment are identical, the segment is treated as a single point.</span>
 <span class="sd">    """</span>
     <span class="n">point</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">point</span><span class="p">)</span>
@@ -1626,10 +1626,10 @@
         <span class="n">edge_start</span><span class="p">,</span> <span class="n">edge_end</span> <span class="o">=</span> <span class="n">clip</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">clip</span><span class="p">[(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">clip</span><span class="p">)]</span>
         <span class="n">edge</span> <span class="o">=</span> <span class="n">edge_end</span> <span class="o">-</span> <span class="n">edge_start</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">edge</span><span class="o">=</span><span class="n">edge</span><span class="p">,</span> <span class="n">edge_start</span><span class="o">=</span><span class="n">edge_start</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge_start</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge_start</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mf">0.0</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">crossing</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">crossing</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">edge</span><span class="o">=</span><span class="n">edge</span><span class="p">,</span> <span class="n">edge_start</span><span class="o">=</span><span class="n">edge_start</span><span class="p">):</span>
             <span class="n">d</span> <span class="o">=</span> <span class="n">q</span> <span class="o">-</span> <span class="n">p</span>
             <span class="n">denom</span> <span class="o">=</span> <span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge_start</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge_start</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">/</span> <span class="n">denom</span>

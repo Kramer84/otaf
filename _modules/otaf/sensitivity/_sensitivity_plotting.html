@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.sensitivity._sensitivity_plotting &mdash; otaf 0.1 documentation</title>
+  <title>otaf.sensitivity._sensitivity_plotting &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -185,9 +186,9 @@
         <span class="n">plt</span><span class="o">.</span><span class="n">ion</span><span class="p">()</span>
         <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">n_dims</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
-            <span class="n">n_cols</span> <span class="o">=</span> <span class="n">case</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">case</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">elif</span> <span class="n">n_dims</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="ow">and</span> <span class="n">n_dims</span> <span class="o">&lt;=</span> <span class="mi">10</span><span class="p">:</span>
-            <span class="n">n_cols</span> <span class="o">=</span> <span class="n">case</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">case</span> <span class="o">=</span> <span class="mi">2</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">case</span> <span class="o">=</span> <span class="mi">3</span>
         <span class="n">graphList</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
@@ -270,7 +271,7 @@
                     <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
                     <span class="n">cbarlabel</span><span class="o">=</span><span class="s2">"Sobol' indices"</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="n">S_texts</span> <span class="o">=</span> <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">S_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
+                <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">S_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
                 <span class="n">errS_im</span><span class="p">,</span> <span class="n">errS_cbar</span> <span class="o">=</span> <span class="n">heatmap</span><span class="p">(</span>
                     <span class="n">errS</span><span class="p">,</span>
                     <span class="n">dimNames</span><span class="p">,</span>
@@ -279,7 +280,7 @@
                     <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
                     <span class="n">cbarlabel</span><span class="o">=</span><span class="s2">"Sobol' indices"</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="n">errS_texts</span> <span class="o">=</span> <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">errS_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
+                <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">errS_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
                 <span class="n">Stot_im</span><span class="p">,</span> <span class="n">Stot_cbar</span> <span class="o">=</span> <span class="n">heatmap</span><span class="p">(</span>
                     <span class="n">Stot</span><span class="p">,</span>
                     <span class="n">dimNames</span><span class="p">,</span>
@@ -288,7 +289,7 @@
                     <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
                     <span class="n">cbarlabel</span><span class="o">=</span><span class="s2">"Total Sobol' indices"</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="n">Stot_texts</span> <span class="o">=</span> <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">Stot_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
+                <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">Stot_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
                 <span class="n">errStot_im</span><span class="p">,</span> <span class="n">errStot_cbar</span> <span class="o">=</span> <span class="n">heatmap</span><span class="p">(</span>
                     <span class="n">errStot</span><span class="p">,</span>
                     <span class="n">dimNames</span><span class="p">,</span>
@@ -297,7 +298,7 @@
                     <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span>
                     <span class="n">cbarlabel</span><span class="o">=</span><span class="s2">"Total Sobol' indices"</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="n">errStot_texts</span> <span class="o">=</span> <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">errStot_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
+                <span class="n">annotate_heatmap</span><span class="p">(</span><span class="n">errStot_im</span><span class="p">,</span> <span class="n">valfmt</span><span class="o">=</span><span class="s2">"</span><span class="si">{x:.2f}</span><span class="s2"> t"</span><span class="p">)</span>
                 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
                 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
@@ -311,7 +312,7 @@
     <span class="n">row_labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">col_labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">ax</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">cbar_kw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{},</span>
+    <span class="n">cbar_kw</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">cbarlabel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -351,7 +352,7 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">ax</span><span class="p">:</span>
         <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">cbar</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="o">**</span><span class="n">cbar_kw</span><span class="p">)</span>
+    <span class="n">cbar</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">cbar_kw</span> <span class="ow">or</span> <span class="p">{}))</span>
     <span class="n">cbar</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">cbarlabel</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=-</span><span class="mi">90</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ex 1: Analytical Reference Model (2D / 4-DOF) &mdash; otaf 0.1 documentation</title>
+  <title>Ex 1: Analytical Reference Model (2D / 4-DOF) &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -112,7 +113,7 @@
 </li>
 <li><p><strong>Limit State:</strong> The standard physical clearance <span class="math notranslate nohighlight">\(j\)</span> must remain positive. The continuous slack variable transformation (<span class="math notranslate nohighlight">\(s\)</span>) is not required for this purely analytical Monte Carlo evaluation.</p></li>
 </ul>
-<div><p><img alt="2ffc4ac4405447cf9b4eed4f27d35750" class="no-scaled-link" src="../_images/Ex1_Rectangular_Pocket.png" width="750" /></p>
+<div><p><img alt="7ce39792a2ef4b1692d902794411333f" class="no-scaled-link" src="../_images/Ex1_Rectangular_Pocket.png" width="750" /></p>
 </div><section id="Defining-the-%22Max-Sigma%22-Baseline">
 <h2>Defining the “Max Sigma” Baseline<a class="headerlink" href="#Defining-the-%22Max-Sigma%22-Baseline" title="Link to this heading"></a></h2>
 <p>Before introducing epistemic uncertainty and exploring the credal set, we must establish a precise probabilistic baseline. We evaluate the assembly at the boundary of the capability constraint. This assumes the manufacturing process uses the maximum allowable variance dictated by <span class="math notranslate nohighlight">\(t\)</span> and <span class="math notranslate nohighlight">\(Cq_p\)</span>.</p>

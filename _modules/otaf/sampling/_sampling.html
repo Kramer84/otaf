@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.sampling._sampling &mdash; otaf 0.1 documentation</title>
+  <title>otaf.sampling._sampling &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -125,32 +126,32 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Condition lambda parameters to sum to 1 for each feature group.</span>
 
-<span class="sd">    This function extracts feature indices from the descriptions of the </span>
-<span class="sd">    sample, normalizes the array representation using those indices, </span>
-<span class="sd">    and returns a new sample. Note that if `squared_sum` is True, an </span>
+<span class="sd">    This function extracts feature indices from the descriptions of the</span>
+<span class="sd">    sample, normalizes the array representation using those indices,</span>
+<span class="sd">    and returns a new sample. Note that if `squared_sum` is True, an</span>
 <span class="sd">    element-wise square root transformation is applied.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    sample : ot.Sample</span>
-<span class="sd">        Lambda parameters with each feature description ending in an </span>
+<span class="sd">        Lambda parameters with each feature description ending in an</span>
 <span class="sd">        integer sequence.</span>
 <span class="sd">    squared_sum : bool, optional</span>
-<span class="sd">        Whether to apply a square root transform to the normalized values. </span>
+<span class="sd">        Whether to apply a square root transform to the normalized values.</span>
 <span class="sd">        Default is False.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    ot.Sample</span>
-<span class="sd">        The conditioned lambda parameters sample sharing the original </span>
+<span class="sd">        The conditioned lambda parameters sample sharing the original</span>
 <span class="sd">        descriptions.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    This function can only be used if all the features are planar. If </span>
-<span class="sd">    they are cylindrical, the constraints are absolutely different. </span>
-<span class="sd">    To support both types, a more complex function is required to </span>
-<span class="sd">    inspect the structural type of each feature and apply the </span>
+<span class="sd">    This function can only be used if all the features are planar. If</span>
+<span class="sd">    they are cylindrical, the constraints are absolutely different.</span>
+<span class="sd">    To support both types, a more complex function is required to</span>
+<span class="sd">    inspect the structural type of each feature and apply the</span>
 <span class="sd">    corresponding mathematical constraint.</span>
 <span class="sd">    """</span>
     <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"[condition_lambda_sample] Started. Checking input sample."</span><span class="p">)</span>
@@ -177,19 +178,19 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    description : list of str</span>
-<span class="sd">        List of feature descriptions where each element represents a </span>
+<span class="sd">        List of feature descriptions where each element represents a</span>
 <span class="sd">        symbol or feature name.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    list of int</span>
-<span class="sd">        Extracted feature indices parsed from the trailing characters </span>
+<span class="sd">        Extracted feature indices parsed from the trailing characters</span>
 <span class="sd">        of the descriptions.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the `description` is empty or if any individual feature name </span>
+<span class="sd">        If the `description` is empty or if any individual feature name</span>
 <span class="sd">        fails to end with an integer suffix.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">description</span><span class="p">:</span>
@@ -218,7 +219,7 @@
 <span class="sd">    Condition a sample array by normalizing specified feature slices.</span>
 
 <span class="sd">    This function normalizes columns of an array grouped by identical feature</span>
-<span class="sd">    identifiers, dividing each slice by the sum of all matching features. </span>
+<span class="sd">    identifiers, dividing each slice by the sum of all matching features.</span>
 <span class="sd">    If requested, a square root transform is applied to the final result.</span>
 
 <span class="sd">    Parameters</span>
@@ -228,19 +229,19 @@
 <span class="sd">    feature_indices : list of int</span>
 <span class="sd">        An ordered list of IDs mapping each column to its parent feature.</span>
 <span class="sd">    squared_sum : bool</span>
-<span class="sd">        If True, applies an element-wise square root transformation to </span>
+<span class="sd">        If True, applies an element-wise square root transformation to</span>
 <span class="sd">        the normalized array.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    ndarray</span>
-<span class="sd">        The normalized (and optionally square-rooted) conditioned sample </span>
+<span class="sd">        The normalized (and optionally square-rooted) conditioned sample</span>
 <span class="sd">        array.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    Exception</span>
-<span class="sd">        If the dimension alignment fails or division by zero occurs during </span>
+<span class="sd">        If the dimension alignment fails or division by zero occurs during</span>
 <span class="sd">        normalization.</span>
 <span class="sd">    """</span>
     <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"[condition_sample_array] Conditioning sample."</span><span class="p">)</span>
@@ -273,8 +274,8 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Find best and worst observations based on a given quantile.</span>
 
-<span class="sd">    This function calculates the best and worst performing observations </span>
-<span class="sd">    from a given set of parameters and corresponding results, based on </span>
+<span class="sd">    This function calculates the best and worst performing observations</span>
+<span class="sd">    from a given set of parameters and corresponding results, based on</span>
 <span class="sd">    the specified quantile.</span>
 
 <span class="sd">    Parameters</span>
@@ -318,8 +319,8 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate an optimal Latin Hypercube Sample (LHS) design.</span>
 
-<span class="sd">    Construct a space-filling design using the Simulated Annealing </span>
-<span class="sd">    algorithm to minimize the ``C2`` criterion, ensuring a high-quality </span>
+<span class="sd">    Construct a space-filling design using the Simulated Annealing</span>
+<span class="sd">    algorithm to minimize the ``C2`` criterion, ensuring a high-quality</span>
 <span class="sd">    distribution of samples within the input space.</span>
 
 <span class="sd">    Parameters</span>
@@ -331,13 +332,13 @@
 <span class="sd">    SEED : int, optional</span>
 <span class="sd">        Seed for the random number generator. Default is 999.</span>
 <span class="sd">    T0 : float, optional</span>
-<span class="sd">        Initial temperature for the simulated annealing process. </span>
+<span class="sd">        Initial temperature for the simulated annealing process.</span>
 <span class="sd">        Default is 10.0.</span>
 <span class="sd">    c : float, optional</span>
-<span class="sd">        Geometric cooling factor for the simulated annealing process. </span>
+<span class="sd">        Geometric cooling factor for the simulated annealing process.</span>
 <span class="sd">        Default is 0.95.</span>
 <span class="sd">    iMax : int, optional</span>
-<span class="sd">        Maximum number of iterations for the optimization. Default is </span>
+<span class="sd">        Maximum number of iterations for the optimization. Default is</span>
 <span class="sd">        2000.</span>
 
 <span class="sd">    Returns</span>
@@ -368,18 +369,18 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a random subset of signed permutations for configurations.</span>
 
-<span class="sd">    Create a random subset of valid permutations for concatenated one-hot </span>
-<span class="sd">    encoded subgroups, where each non-zero element is randomly assigned </span>
+<span class="sd">    Create a random subset of valid permutations for concatenated one-hot</span>
+<span class="sd">    encoded subgroups, where each non-zero element is randomly assigned</span>
 <span class="sd">    a ``+1`` or ``-1`` sign to mitigate the curse of dimensionality.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    subgroup_sizes : list of int</span>
-<span class="sd">        List where each entry is the size of a subgroup (number of </span>
+<span class="sd">        List where each entry is the size of a subgroup (number of</span>
 <span class="sd">        one-hot vectors).</span>
 <span class="sd">    num_samples : int, optional</span>
-<span class="sd">        Number of permutations to generate. If None or exceeding the </span>
-<span class="sd">        total number of possible permutations, all possible permutations </span>
+<span class="sd">        Number of permutations to generate. If None or exceeding the</span>
+<span class="sd">        total number of possible permutations, all possible permutations</span>
 <span class="sd">        are generated.</span>
 <span class="sd">    seed : int, optional</span>
 <span class="sd">        Seed for the random number generator to ensure reproducibility.</span>
@@ -387,18 +388,18 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    ndarray</span>
-<span class="sd">        A 2D array where each row is a generated permutation, including </span>
+<span class="sd">        A 2D array where each row is a generated permutation, including</span>
 <span class="sd">        randomized sign flips.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    This function addresses the curse of dimensionality by limiting </span>
+<span class="sd">    This function addresses the curse of dimensionality by limiting</span>
 <span class="sd">    permutations to `num_samples`.</span>
 
-<span class="sd">    If `num_samples` exceeds total possible permutations, all unique </span>
+<span class="sd">    If `num_samples` exceeds total possible permutations, all unique</span>
 <span class="sd">    combinations are returned.</span>
 
-<span class="sd">    Each subgroup is constrained to exactly one non-zero element per </span>
+<span class="sd">    Each subgroup is constrained to exactly one non-zero element per</span>
 <span class="sd">    sample.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -443,20 +444,20 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate scaled random permutations with sign flips.</span>
 
-<span class="sd">    Create a set of random permutations for concatenated one-hot encoded </span>
-<span class="sd">    subgroups, applying random sign flips (``+1`` or ``-1``) and scaling </span>
+<span class="sd">    Create a set of random permutations for concatenated one-hot encoded</span>
+<span class="sd">    subgroups, applying random sign flips (``+1`` or ``-1``) and scaling</span>
 <span class="sd">    each element by the provided factors.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    subgroup_sizes : list of int</span>
-<span class="sd">        Size of each subgroup, representing the number of possible </span>
+<span class="sd">        Size of each subgroup, representing the number of possible</span>
 <span class="sd">        one-hot vectors.</span>
 <span class="sd">    scaling_factors : array_like</span>
-<span class="sd">        Scaling factors for each element in the permutation vector. </span>
+<span class="sd">        Scaling factors for each element in the permutation vector.</span>
 <span class="sd">        Must match the total sum of `subgroup_sizes`.</span>
 <span class="sd">    num_samples : int, optional</span>
-<span class="sd">        Number of permutations to generate. If None or exceeding the </span>
+<span class="sd">        Number of permutations to generate. If None or exceeding the</span>
 <span class="sd">        total possible combinations, all combinations are generated.</span>
 <span class="sd">    seed : int, optional</span>
 <span class="sd">        Random seed for reproducibility.</span>
@@ -464,14 +465,14 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    ndarray</span>
-<span class="sd">        A 2D array where each row is a generated permutation, scaled and </span>
-<span class="sd">        sign-flipped according to the logic defined in the underlying </span>
+<span class="sd">        A 2D array where each row is a generated permutation, scaled and</span>
+<span class="sd">        sign-flipped according to the logic defined in the underlying</span>
 <span class="sd">        sampling.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the length of `scaling_factors` does not match the sum of </span>
+<span class="sd">        If the length of `scaling_factors` does not match the sum of</span>
 <span class="sd">        `subgroup_sizes`.</span>
 <span class="sd">    """</span>
     <span class="n">permutations</span> <span class="o">=</span> <span class="n">generate_random_permutations_with_sampling</span><span class="p">(</span>
@@ -596,7 +597,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate a low-discrepancy sequence and transform it to target.</span>
 
-<span class="sd">    Map a low-discrepancy sequence from the unit hypercube to the target </span>
+<span class="sd">    Map a low-discrepancy sequence from the unit hypercube to the target</span>
 <span class="sd">    distribution space using iso-probabilistic transformations.</span>
 
 <span class="sd">    Parameters</span>
@@ -608,8 +609,8 @@
 <span class="sd">    target_distribution : ot.Distribution</span>
 <span class="sd">        The target OpenTURNS distribution to transform the sequence into.</span>
 <span class="sd">    sequence_type : str, optional</span>
-<span class="sd">        Type of low-discrepancy sequence. Choices are ``"sobol"``, </span>
-<span class="sd">        ``"halton"``, ``"reverse_halton"``, ``"faure"``, or </span>
+<span class="sd">        Type of low-discrepancy sequence. Choices are ``"sobol"``,</span>
+<span class="sd">        ``"halton"``, ``"reverse_halton"``, ``"faure"``, or</span>
 <span class="sd">        ``"haselgrove"``. Default is "halton".</span>
 
 <span class="sd">    Returns</span>

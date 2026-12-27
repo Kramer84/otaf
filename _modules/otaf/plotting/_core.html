@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.plotting._core &mdash; otaf 0.1 documentation</title>
+  <title>otaf.plotting._core &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -102,7 +103,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">beartype</span><span class="w"> </span><span class="kn">import</span> <span class="n">beartype</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">beartype.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">beartype.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">trimesh</span>
@@ -145,13 +146,13 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cm : tuple of float, optional</span>
-<span class="sd">        A tuple containing the width and height values in centimeters. </span>
+<span class="sd">        A tuple containing the width and height values in centimeters.</span>
 <span class="sd">        If None, the function returns None.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    tuple of float or None</span>
-<span class="sd">        The corresponding width and height measurements converted into </span>
+<span class="sd">        The corresponding width and height measurements converted into</span>
 <span class="sd">        inches, or None if the input was None.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">cm</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -168,13 +169,13 @@
 <span class="sd">    style : dict, optional</span>
 <span class="sd">        Base style dict shared across figures. Default is None.</span>
 <span class="sd">    **overrides</span>
-<span class="sd">        Per-call overrides like ``figsize_cm=...``, ``dpi=...``, </span>
+<span class="sd">        Per-call overrides like ``figsize_cm=...``, ``dpi=...``,</span>
 <span class="sd">        ``legend=False``, etc.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
-<span class="sd">        A fully merged configuration dictionary containing updated </span>
+<span class="sd">        A fully merged configuration dictionary containing updated</span>
 <span class="sd">        style configurations and color mappings.</span>
 <span class="sd">    """</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">DEFAULT_FIG_STYLE</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -314,10 +315,10 @@
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">trimesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">viewer</span>
-    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">otaf_exceptions</span><span class="o">.</span><span class="n">_raise_missing_dependency</span><span class="p">(</span>
             <span class="s2">"trimesh"</span><span class="p">,</span> <span class="s2">"trimesh_scene_as_notebook_scene"</span>
-        <span class="p">)</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
     <span class="n">notebook_scene</span> <span class="o">=</span> <span class="n">viewer</span><span class="o">.</span><span class="n">notebook</span><span class="o">.</span><span class="n">scene_to_notebook</span><span class="p">(</span><span class="n">scene</span><span class="p">)</span>
     <span class="n">notebook_scene</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">notebook_scene</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
         <span class="s2">"scene.background=new THREE.Color(0xffffff)"</span><span class="p">,</span>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Input format of the assembly dictionary &mdash; otaf 0.1 documentation</title>
+  <title>Input format of the assembly dictionary &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2a229e3d" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -63,6 +63,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -418,7 +419,7 @@ closing through a gap. <code class="docutils literal notranslate"><span class="p
 <span class="n">adp</span> <span class="o">=</span> <span class="n">otaf</span><span class="o">.</span><span class="n">AssemblyDataProcessor</span><span class="p">(</span><span class="n">system_data</span><span class="p">)</span>
 <span class="n">adp</span><span class="o">.</span><span class="n">generate_expanded_loops</span><span class="p">()</span>
 <span class="n">clh</span> <span class="o">=</span> <span class="n">otaf</span><span class="o">.</span><span class="n">CompatibilityLoopHandling</span><span class="p">(</span><span class="n">adp</span><span class="p">)</span>
-<span class="n">ilh</span> <span class="o">=</span> <span class="n">otaf</span><span class="o">.</span><span class="n">InterfaceLoopHandling</span><span class="p">(</span><span class="n">adp</span><span class="p">,</span> <span class="n">clh</span><span class="p">,</span> <span class="n">circle_resolution</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ilh</span> <span class="o">=</span> <span class="n">otaf</span><span class="o">.</span><span class="n">InterfaceLoopHandling</span><span class="p">(</span><span class="n">adp</span><span class="p">,</span> <span class="n">clh</span><span class="p">)</span>
 <span class="n">soc</span> <span class="o">=</span> <span class="n">otaf</span><span class="o">.</span><span class="n">SystemOfConstraintsAssemblyModel</span><span class="p">(</span>
     <span class="n">clh</span><span class="o">.</span><span class="n">get_compatibility_expressions</span><span class="p">(),</span> <span class="n">ilh</span><span class="o">.</span><span class="n">get_interface_expressions</span><span class="p">()</span>
 <span class="p">)</span>

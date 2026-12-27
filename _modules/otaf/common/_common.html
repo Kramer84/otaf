@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.common._common &mdash; otaf 0.1 documentation</title>
+  <title>otaf.common._common &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -272,14 +273,14 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
-<span class="sd">        A dictionary containing the parsed components of the matrix. </span>
-<span class="sd">        Keys include ``type``, ``part``, ``surface1``, ``point1``, </span>
+<span class="sd">        A dictionary containing the parsed components of the matrix.</span>
+<span class="sd">        Keys include ``type``, ``part``, ``surface1``, ``point1``,</span>
 <span class="sd">        ``surface2``, ``point2``, ``inverse``, and ``mstring``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the matrix string does not conform to the expected pattern </span>
+<span class="sd">        If the matrix string does not conform to the expected pattern</span>
 <span class="sd">        for its type or if an unsupported matrix type is encountered.</span>
 
 <span class="sd">    Examples</span>
@@ -546,13 +547,13 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    list of sympy.MatrixBase</span>
-<span class="sd">        A list of SE(3) base matrices, each scaled by the specified </span>
+<span class="sd">        A list of SE(3) base matrices, each scaled by the specified</span>
 <span class="sd">        multiplier.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The indices are converted to strings and used to retrieve the </span>
-<span class="sd">    corresponding SE(3) base matrices from the predefined ``BASIS_DICT`` </span>
+<span class="sd">    The indices are converted to strings and used to retrieve the</span>
+<span class="sd">    corresponding SE(3) base matrices from the predefined ``BASIS_DICT``</span>
 <span class="sd">    in the ``otaf.constants`` module.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">multiplier</span> <span class="o">*</span> <span class="n">get_SE3_base</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">se3_indices</span><span class="p">]</span></div>
@@ -562,7 +563,7 @@
 <div class="viewcode-block" id="validate_dict_keys">
 <a class="viewcode-back" href="../../../source/otaf.common.html#otaf.common.validate_dict_keys">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">validate_dict_keys</span><span class="p">(</span>
-    <span class="n">dictionary</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">dictionary_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value_checks</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">dictionary</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">dictionary_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value_checks</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Validate presence of specific keys and optionally check their values.</span>
@@ -576,8 +577,8 @@
 <span class="sd">    dictionary_name : str</span>
 <span class="sd">        The name of the dictionary used in error messages for clarity.</span>
 <span class="sd">    value_checks : dict, optional</span>
-<span class="sd">        A dictionary where keys map to validation functions. Each </span>
-<span class="sd">        function takes a value as input and returns a boolean indicating </span>
+<span class="sd">        A dictionary where keys map to validation functions. Each</span>
+<span class="sd">        function takes a value as input and returns a boolean indicating</span>
 <span class="sd">        validity. Default is {}.</span>
 
 <span class="sd">    Raises</span>
@@ -585,12 +586,12 @@
 <span class="sd">    MissingKeyError</span>
 <span class="sd">        If a required key is missing from the dictionary.</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If a value associated with a key fails the validation function </span>
+<span class="sd">        If a value associated with a key fails the validation function</span>
 <span class="sd">        provided in `value_checks`.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The `value_checks` parameter acts as an optional mechanism to </span>
+<span class="sd">    The `value_checks` parameter acts as an optional mechanism to</span>
 <span class="sd">    enforce additional constraints on nested dictionary values.</span>
 <span class="sd">    """</span>
     <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
@@ -611,8 +612,8 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check if the current code is running in a Jupyter notebook environment.</span>
 
-<span class="sd">    This function detects the type of IPython shell to determine whether </span>
-<span class="sd">    the code is executed in a Jupyter notebook, a terminal, or a standard </span>
+<span class="sd">    This function detects the type of IPython shell to determine whether</span>
+<span class="sd">    the code is executed in a Jupyter notebook, a terminal, or a standard</span>
 <span class="sd">    Python interpreter.</span>
 
 <span class="sd">    Returns</span>
@@ -622,10 +623,10 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    If the IPython shell cannot be detected, it is assumed the code is </span>
+<span class="sd">    If the IPython shell cannot be detected, it is assumed the code is</span>
 <span class="sd">    running in a standard Python interpreter.</span>
 
-<span class="sd">    This function relies on the built-in ``get_ipython()`` function, </span>
+<span class="sd">    This function relies on the built-in ``get_ipython()`` function,</span>
 <span class="sd">    which is available exclusively within IPython environments.</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
@@ -650,13 +651,13 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    callable</span>
-<span class="sd">        ``trange_notebook`` if running in a Jupyter notebook, </span>
+<span class="sd">        ``trange_notebook`` if running in a Jupyter notebook,</span>
 <span class="sd">        otherwise ``trange``.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    This function checks the execution environment using the utility</span>
-<span class="sd">    ``is_running_in_notebook``. The ``trange_notebook`` variant is </span>
+<span class="sd">    ``is_running_in_notebook``. The ``trange_notebook`` variant is</span>
 <span class="sd">    selected for cleaner HTML progress bar rendering inside notebooks.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">trange</span>
@@ -837,9 +838,9 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    bool</span>
-<span class="sd">        True if the arrays are equal within the given tolerance, </span>
+<span class="sd">        True if the arrays are equal within the given tolerance,</span>
 <span class="sd">        False otherwise.</span>
-<span class="sd">        </span>
+
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>

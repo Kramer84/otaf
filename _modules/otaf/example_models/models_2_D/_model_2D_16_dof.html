@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>otaf.example_models.models_2_D._model_2D_16_dof &mdash; otaf 0.1 documentation</title>
+  <title>otaf.example_models.models_2_D._model_2D_16_dof &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=2a229e3d" />
@@ -13,7 +13,7 @@
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul>
@@ -190,48 +191,6 @@
     <span class="n">RP2a</span> <span class="o">=</span> <span class="n">RP2c</span> <span class="o">=</span> <span class="n">R0</span>
     <span class="n">RP2b</span> <span class="o">=</span> <span class="n">RP2d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">x_</span><span class="p">,</span> <span class="o">-</span><span class="n">y_</span><span class="p">,</span> <span class="n">z_</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
     <span class="n">RP2e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">y_</span><span class="p">,</span> <span class="n">x_</span><span class="p">,</span> <span class="n">z_</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
-    <span class="n">TP1cC0</span><span class="p">,</span> <span class="n">TP1cC1</span><span class="p">,</span> <span class="n">TP1cC2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1c</span><span class="p">,</span> <span class="n">P1C0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1c</span><span class="p">,</span> <span class="n">P1C1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1c</span><span class="p">,</span> <span class="n">P1C2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP1aA0</span><span class="p">,</span> <span class="n">TP1aA1</span><span class="p">,</span> <span class="n">TP1aA2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1a</span><span class="p">,</span> <span class="n">P1A0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1a</span><span class="p">,</span> <span class="n">P1A1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1a</span><span class="p">,</span> <span class="n">P1A2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP1bB0</span><span class="p">,</span> <span class="n">TP1bB1</span><span class="p">,</span> <span class="n">TP1bB2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1b</span><span class="p">,</span> <span class="n">P1B0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1b</span><span class="p">,</span> <span class="n">P1B1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1b</span><span class="p">,</span> <span class="n">P1B2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP1dD0</span><span class="p">,</span> <span class="n">TP1dD1</span><span class="p">,</span> <span class="n">TP1dD2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1d</span><span class="p">,</span> <span class="n">P1D0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1d</span><span class="p">,</span> <span class="n">P1D1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1d</span><span class="p">,</span> <span class="n">P1D2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP1eE0</span><span class="p">,</span> <span class="n">TP1eE1</span> <span class="o">=</span> <span class="p">(</span><span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1e</span><span class="p">,</span> <span class="n">P1E0</span><span class="p">),</span> <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP1e</span><span class="p">,</span> <span class="n">P1E1</span><span class="p">))</span>
-    <span class="n">TP2aA0</span><span class="p">,</span> <span class="n">TP2aA1</span><span class="p">,</span> <span class="n">TP2aA2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2a</span><span class="p">,</span> <span class="n">P2A0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2a</span><span class="p">,</span> <span class="n">P2A1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2a</span><span class="p">,</span> <span class="n">P2A2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP2cC0</span><span class="p">,</span> <span class="n">TP2cC1</span><span class="p">,</span> <span class="n">TP2cC2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2c</span><span class="p">,</span> <span class="n">P2C0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2c</span><span class="p">,</span> <span class="n">P2C1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2c</span><span class="p">,</span> <span class="n">P2C2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP2bB0</span><span class="p">,</span> <span class="n">TP2bB1</span><span class="p">,</span> <span class="n">TP2bB2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2b</span><span class="p">,</span> <span class="n">P2B0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2b</span><span class="p">,</span> <span class="n">P2B1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2b</span><span class="p">,</span> <span class="n">P2B2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP2dD0</span><span class="p">,</span> <span class="n">TP2dD1</span><span class="p">,</span> <span class="n">TP2dD2</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2d</span><span class="p">,</span> <span class="n">P2D0</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2d</span><span class="p">,</span> <span class="n">P2D1</span><span class="p">),</span>
-        <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2d</span><span class="p">,</span> <span class="n">P2D2</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="n">TP2eE0</span><span class="p">,</span> <span class="n">TP2eE1</span> <span class="o">=</span> <span class="p">(</span><span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2e</span><span class="p">,</span> <span class="n">P2E0</span><span class="p">),</span> <span class="n">otaf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tfrt</span><span class="p">(</span><span class="n">RP2e</span><span class="p">,</span> <span class="n">P2E1</span><span class="p">))</span>
     <span class="n">system_data</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"PARTS"</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">"1"</span><span class="p">:</span> <span class="p">{</span>

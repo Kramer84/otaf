@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model 3: 3D 30-DOF Mechanical System &mdash; otaf 0.1 documentation</title>
+  <title>Model 3: 3D 30-DOF Mechanical System &mdash; otaf 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2a229e3d" />
@@ -14,7 +14,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2709fde1"></script>
+      <script src="../_static/documentation_options.js?v=e259d695"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -50,6 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../guide/theory.html">Theory: system of constraints and slack variable</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guide/input_format.html">Input format of the assembly dictionary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../guide/limitations.html">Validity and limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guide/verification.html">Verification report</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
 <ul class="current">
@@ -218,7 +219,7 @@ evaluated constraint array.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="otaf.example_models.models_3_D.model3.get_system_of_constraints_assembly_model">
-<span class="sig-prename descclassname"><span class="pre">otaf.example_models.models_3_D.model3.</span></span><span class="sig-name descname"><span class="pre">get_system_of_constraints_assembly_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[100,</span> <span class="pre">40,</span> <span class="pre">30,</span> <span class="pre">30,</span> <span class="pre">20,</span> <span class="pre">20,</span> <span class="pre">120,</span> <span class="pre">50,</span> <span class="pre">40,</span> <span class="pre">50,</span> <span class="pre">-30]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Nd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LinearizationStrategy.CIRCUMSCRIBED</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/otaf/example_models/models_3_D/_model_3D_30_dof.html#get_system_of_constraints_assembly_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#otaf.example_models.models_3_D.model3.get_system_of_constraints_assembly_model" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">otaf.example_models.models_3_D.model3.</span></span><span class="sig-name descname"><span class="pre">get_system_of_constraints_assembly_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(100,</span> <span class="pre">40,</span> <span class="pre">30,</span> <span class="pre">30,</span> <span class="pre">20,</span> <span class="pre">20,</span> <span class="pre">120,</span> <span class="pre">50,</span> <span class="pre">40,</span> <span class="pre">50,</span> <span class="pre">-30)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Nd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LinearizationStrategy.CIRCUMSCRIBED</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/otaf/example_models/models_3_D/_model_3D_30_dof.html#get_system_of_constraints_assembly_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#otaf.example_models.models_3_D.model3.get_system_of_constraints_assembly_model" title="Link to this definition"></a></dt>
 <dd><p>Construct the system of constraints assembly model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -238,6 +239,38 @@ variables.</p>
 <dd class="field-odd"><p><a class="reference internal" href="otaf.html#otaf.SystemOfConstraintsAssemblyModel" title="otaf.SystemOfConstraintsAssemblyModel">otaf.SystemOfConstraintsAssemblyModel</a></p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="otaf.example_models.models_3_D.model3.sample_multiplier_labels">
+<span class="sig-prename descclassname"><span class="pre">otaf.example_models.models_3_D.model3.</span></span><span class="sig-name descname"><span class="pre">sample_multiplier_labels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/otaf/example_models/models_3_D/_model_3D_30_dof.html#sample_multiplier_labels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#otaf.example_models.models_3_D.model3.sample_multiplier_labels" title="Link to this definition"></a></dt>
+<dd><p>Names of the rows and columns of <code class="docutils literal notranslate"><span class="pre">sample_multiplier</span></code>.</p>
+<p>The model samples the defects measured at points of the features (Dumas,
+2014) and maps them to the defects of the features (translations and
+rotations at the feature origin) with <code class="docutils literal notranslate"><span class="pre">sample_multiplier</span></code>:
+<code class="docutils literal notranslate"><span class="pre">x_full</span> <span class="pre">=</span> <span class="pre">sample_multiplier</span> <span class="pre">&#64;</span> <span class="pre">x_measured</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>rows</strong> (<em>list of str</em>) – Defect of the feature produced by each row, in Dumas’ notation
+(<code class="docutils literal notranslate"><span class="pre">alpha_1a1</span></code>: rotation about x of feature a of part 1).</p></li>
+<li><p><strong>solver_rows</strong> (<em>list of str</em>) – The same defects as named by the solver
+(<code class="docutils literal notranslate"><span class="pre">SystemOfConstraintsAssemblyModel.deviation_symbols</span></code>).</p></li>
+<li><p><strong>columns</strong> (<em>list of str</em>) – Measured defect sampled in each column, as labelled by
+<code class="docutils literal notranslate"><span class="pre">get_distribution_params</span></code> (<code class="docutils literal notranslate"><span class="pre">w_1a1_C</span></code>: measured at point C).</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[list[str], list[str], list[str]]</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rows</span><span class="p">,</span> <span class="n">solver_rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">sample_multiplier_labels</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rows</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">solver_rows</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">columns</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">sample_multiplier</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+<span class="go">('alpha_1a1', 'beta_d_0', ['w_1a1', 'w_1a1_C', 'w_1a1_H'])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </section>
