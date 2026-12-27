@@ -1,24 +1,28 @@
 [build-system]
-requires = ["setuptools>=42", "wheel", "numpy"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "otaf"
-version = "0.2"
+version = "0.2.1"
 description = "OTAF : Open (mechanical) tolerance analysis framework - A comprehensive framework for modeling 3 dimensional overconstrained mechanical assemblies and doing statistical tolerance analysis."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "Kristof Attila S.", email = "ksimady@sigma-clermont.fr"}
 ]
-urls = { Homepage = "https://github.com/Kramer84/otaf", Documentation = "https://github.com/Kramer84/otaf/wiki" }
+urls = { Homepage = "https://github.com/Kramer84/otaf", Documentation = "https://kramer84.github.io/otaf/", Issues = "https://github.com/Kramer84/otaf/issues" }
+keywords = ["tolerance analysis", "mechanical assemblies", "reliability", "uncertainty quantification", "imprecise probabilities"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
-    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
 ]
 
@@ -51,7 +55,8 @@ dev = [
 
 surrogate = [
     "torch",
-    "torcheval"
+    "torcheval",
+    "scikit-learn"
 ]
 viz = [
     "networkx",

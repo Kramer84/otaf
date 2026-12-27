@@ -10,7 +10,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/Kramer84/otaf">
-    <img src="logo/logo.png" alt="Logo" width="333" height="333" onerror="this.style.display='none'">
+    <img src="https://raw.githubusercontent.com/Kramer84/otaf/main/logo/logo.png" alt="Logo" width="333" height="333" onerror="this.style.display='none'">
   </a>
 
 <h3 align="center">OTAF</h3>
@@ -101,25 +101,23 @@ source otaf_env/bin/activate
 
 ### Installation
 
-Install OTAF directly from source along with your required dependency subsets:
+Install OTAF from PyPI, with the optional dependencies you need:
+
+```bash
+pip install otaf              # base structural engine
+pip install "otaf[viz]"       # 3D visualization and geometry tools
+pip install "otaf[surrogate]" # neural network surrogate modeling (PyTorch)
+pip install "otaf[all]"       # everything, including the documentation tools
+```
+
+Or install the development version from source:
 
 ```bash
 # Clone the repository
 git clone https://github.com/Kramer84/otaf.git
 cd otaf
 
-# Install the base structural engine
 pip install .
-
-# Install with 3D visualization and geometry tools
-pip install .[viz]
-
-# Install with neural network surrogate modeling tools
-pip install .[surrogate]
-
-# Install all components including Sphinx documentation pipelines
-pip install .[all]
-
 ```
 
 ## Usage
@@ -240,7 +238,7 @@ Contributions to refine algorithmic stability or expand analytical capabilities 
 
 ## License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+Distributed under the **MIT License**. See [`LICENSE`](https://github.com/Kramer84/otaf/blob/main/LICENSE) for more information.
 
 ## Contact
 
