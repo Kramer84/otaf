@@ -126,41 +126,52 @@ pip install .
 
 Design configurations are passed to the `AssemblyDataProcessor` as nested dictionaries. Features are configured via explicit alphanumeric keys (e.g., Part `1`, surface `a`, point `A0` is labeled `P1aA0`). Coordinate points can be defined natively within global reference frames or mapped relative to local surfaces.
 
+This is the 2D reference model: a 99.8 mm wide block in a 100 mm wide pocket.
+
 ```python
-import otaf
 import numpy as np
+import otaf
+
+X1, X2, X3 = 99.8, 100.0, 10.0
+x, y, z = np.eye(3)
+
+
+def part(width, partner, frames):
+    """Plane features a (left wall), b (right wall) and c (bottom) of a part."""
+    points = {
+        "a": {"A0": (0, X3 / 2, 0), "A1": (0, X3, 0), "A2": (0, 0, 0)},
+        "b": {"B0": (width, X3 / 2, 0), "B1": (width, X3, 0), "B2": (width, 0, 0)},
+        "c": {"C0": (width / 2, 0, 0), "C1": (0, 0, 0), "C2": (width, 0, 0)},
+    }
+    return {
+        face: {
+            "FRAME": frames[face],
+            "POINTS": {k: np.array(v, dtype=float) for k, v in points[face].items()},
+            "TYPE": "plane",
+            "INTERACTIONS": [f"P{partner}{face}"],
+            "CONSTRAINTS_D": ["NONE"] if face == "b" else ["PERFECT"],
+            "CONSTRAINTS_G": ["SLIDING"] if face == "c" else ["FLOATING"],
+        }
+        for face in "abc"
+    }
+
+
+frames_1 = {"a": np.array([-x, -y, z]), "b": np.eye(3), "c": np.array([-y, x, z])}
+frames_2 = {"a": np.eye(3), "b": np.array([-x, -y, z]), "c": np.array([y, -x, z])}
 
 system_data = {
     "PARTS": {
-        "1": {
-            "a": {
-                "FRAME": np.eye(3),  # Surface frame orientation matrix
-                "POINTS": {"A0": np.array([0,0,0]), "A1": np.array([1,0,0])},
-                "TYPE": "plane",
-                "INTERACTIONS": ["P2a"],
-                "CONSTRAINTS_D": ["PERFECT"],
-                "CONSTRAINTS_G": ["FLOATING"],
-            },
-        },
-        "2": {
-            "a": {
-                "FRAME": np.eye(3),
-                "POINTS": {"A0": np.array([0,0,0]), "A1": np.array([1,0,0])},
-                "TYPE": "plane",
-                "INTERACTIONS": ["P1a"],
-                "CONSTRAINTS_D": ["PERFECT"],
-                "CONSTRAINTS_G": ["FLOATING"],
-            },
-        }
+        "1": part(X1, "2", frames_1),
+        "2": part(X2, "1", frames_2),
     },
     "LOOPS": {
         "COMPATIBILITY": {
-            "L0": "P1aA0 -> P2aA0"  # Compact kinematic chain loop sequence
+            "L0": "P1cC0 -> P2cC0 -> P2aA0 -> P1aA0",
+            "L1": "P1cC0 -> P2cC0 -> P2bB0 -> P1bB0",
         }
     },
     "GLOBAL_CONSTRAINTS": "2D_NZ",
 }
-
 ```
 
 ### 2. Matrix Compilation and Feasibility Execution
@@ -168,32 +179,24 @@ system_data = {
 Once parsed, structural boundaries pass into the constraint compiler to generate standard optimization targets:
 
 ```python
-from otaf import (
-    AssemblyDataProcessor,
-    CompatibilityLoopHandling,
-    InterfaceLoopHandling,
-    SystemOfConstraintsAssemblyModel
+from scipy.optimize import linprog
+
+adp = otaf.AssemblyDataProcessor(system_data)
+adp.generate_expanded_loops()
+clh = otaf.CompatibilityLoopHandling(adp)
+ilh = otaf.InterfaceLoopHandling(adp, clh, circle_resolution=8)
+soc = otaf.SystemOfConstraintsAssemblyModel(
+    clh.get_compatibility_expressions(), ilh.get_interface_expressions()
 )
+soc.embedOptimizationVariable()  # adds the slack variable s
 
-# 1. Parse raw structural maps and expand topological vector loops
-processor = AssemblyDataProcessor(system_data)
-processor.generate_expanded_loops()
-
-# 2. Pass the processor to intermediate handlers to compile symbolic equations
-comp_handler = CompatibilityLoopHandling(processor)
-inter_handler = InterfaceLoopHandling(processor, comp_handler)
-
-# 3. Extract the SymPy expressions and generate the numerical constraint matrices
-soc_model = SystemOfConstraintsAssemblyModel(
-    compatibility_eqs=comp_handler.get_compatibility_expression_from_FO_matrices(),
-    interface_eqs=inter_handler.get_interface_loop_expressions()
-)
-
-# 4. Test ideal structural alignment (Zero-Deviation Case)
-ideal_test = soc_model.test_zero_deviation_feasibility()
-print("Feasible without defects:", ideal_test["success"])
-
+c, a_ub, b_ub, a_eq, b_eq, bounds = soc(np.zeros(soc.nD))  # no deviation
+result = linprog(c, A_ub=a_ub, b_ub=b_ub[:, 0], A_eq=a_eq, b_eq=b_eq[:, 0], bounds=bounds)
+slack = -result.fun
+print(round(slack, 6))
 ```
+
+This prints `0.1`: half of the 0.2 mm clearance, so the assembly without defects fits. The [input format guide](https://kramer84.github.io/otaf/guide/input_format.html) explains every key.
 
 ### Local Documentation Compilation
 

@@ -51,3 +51,11 @@ def test_validation_example(guide_namespace):
     assert isinstance(guide_namespace["model"], SystemData)
     assert guide_namespace["json_schema"]["title"] == "SystemData"
     assert guide_namespace["adp_from_model"].system_data.keys() == guide_namespace["system_data"].keys()
+
+
+@pytest.mark.slow
+def test_readme_example():
+    readme = GUIDE.parents[2] / "README.md"
+    namespace = {}
+    exec("\n".join(re.findall(r"```python\n(.*?)```", readme.read_text(), flags=re.S)), namespace)
+    assert namespace["slack"] == pytest.approx((100.0 - 99.8) / 2, abs=1e-7)
