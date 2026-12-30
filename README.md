@@ -1,5 +1,6 @@
 <a id="readme-top"></a>
 
+[![PyPI][pypi-shield]][pypi-url]
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
@@ -19,6 +20,9 @@
     <strong>Open Tolerance Analysis Framework</strong>
     <br />
     A scientific Python framework for statistical tolerance analysis of over-constrained mechanical assemblies using linear system-of-constraints optimization.
+    <br />
+    <br />
+    Install from <a href="https://pypi.org/project/otaf/">PyPI</a>: <code>pip install otaf</code>
     <br />
     <br />
     <a href="https://kramer84.github.io/otaf/">Explore the docs</a>
@@ -102,7 +106,7 @@ source otaf_env/bin/activate
 
 ### Installation
 
-Install OTAF from PyPI, with the optional dependencies you need:
+Install OTAF directly from the [Python Package Index (PyPI)](https://pypi.org/project/otaf/), with the optional dependencies you need:
 
 ```bash
 pip install otaf              # base structural engine
@@ -288,6 +292,8 @@ The theoretical, mathematical, and optimization concepts executed inside OTAF ar
 
 ---
 
+[pypi-shield]: https://img.shields.io/pypi/v/otaf.svg?style=for-the-badge
+[pypi-url]: https://pypi.org/project/otaf/
 [contributors-shield]: https://img.shields.io/github/contributors/Kramer84/otaf.svg?style=for-the-badge
 [contributors-url]: https://github.com/Kramer84/otaf/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/Kramer84/otaf.svg?style=for-the-badge
