@@ -107,7 +107,9 @@ environment.
 Installation
 ~~~~~~~~~~~~
 
-Install OTAF from PyPI, with the optional dependencies you need:
+Install OTAF directly from the `Python Package Index
+(PyPI) <https://pypi.org/project/otaf/>`__, with the optional
+dependencies you need:
 
 .. code:: bash
 
@@ -403,6 +405,8 @@ imprecise probabilities, explore the following foundation references:
 
 --------------
 
+.. |PyPI| image:: https://img.shields.io/pypi/v/otaf.svg?style=for-the-badge
+   :target: https://pypi.org/project/otaf/
 .. |Contributors| image:: https://img.shields.io/github/contributors/Kramer84/otaf.svg?style=for-the-badge
    :target: https://github.com/Kramer84/otaf/graphs/contributors
 .. |Forks| image:: https://img.shields.io/github/forks/Kramer84/otaf.svg?style=for-the-badge
