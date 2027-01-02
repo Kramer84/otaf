@@ -52,6 +52,7 @@
     </li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#framework-assumptions--capabilities">Framework Assumptions & Capabilities</a></li>
+    <li><a href="#related-tools">Related Tools</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
@@ -223,6 +224,25 @@ make html
 * **Manual Feature Injections:** Custom operational requirements or functional conditions can be injected manually into the optimization queue as additional independent vector loops.
 * **Computational Scaling & Surrogates:** Standard Monte Carlo studies ($10^6$ trials) scale efficiently through the linear programming backend and typically complete in under an hour via `joblib` parallel processing. The neural network-based surrogate modeling package (`otaf.surrogate`) is explicitly optimized to mitigate calculation bottlenecks encountered during extensive multi-dimensional optimization loops within imprecise probability space exploration.
 * **Cylinder–cylinder joints:** Pin/hole joints are generated automatically, with optional diameter deviations (`"DIAMETER_DEVIATION": True` on a cylinder) and a choice of polygon for the circular clearance zone (`InterfaceLoopHandling(..., linearization=otaf.geometry.LinearizationStrategy.INSCRIBED)`). The automatic two-plates/four-pins model (`otaf.example_models.model4_auto`) gives the same results as the hand-coded 50-DOF reference model, sample by sample. The 30-DOF model (`model3`), a re-implementation of Dumas (2014) with its own parametrization, is hand-coded. Plane–cylinder contacts are not supported yet.
+
+## Related Tools
+
+These open-source projects cover neighbouring problems and may suit your case better. The descriptions come from the projects' own pages and publications (December 2026); OTAF has not been benchmarked against them.
+
+**3D assemblies**
+
+* **[politopix / PolitoCAT](https://www.i2m.u-bordeaux.fr/politopix)** (C++, GPL; I2M, University of Bordeaux): models tolerancing constraints as polytopes in 6 dimensions. Minkowski sums accumulate the deviations, and intersections handle multiple contacts between parts. It has been used for the [statistical tolerance analysis of over-constrained mechanisms with form deviations](https://academic.oup.com/jcde/article/7/3/308/5818059), which makes it the closest in scope to OTAF. OTAF solves a linear program for each sample instead of computing polytopes.
+* **[toljax](https://github.com/Lulzx/toljax)** (Python/JAX, MIT): differentiable 3D GD&T variation analysis (worst case, RSS, second order, Monte Carlo) and cost-driven tolerance synthesis. It rejects redundant rigid mates, so over-constrained assemblies are outside its scope.
+
+**Dimension chains (stack-ups)**
+
+* **[dimstack](https://pypi.org/project/dimstack/)** (Python, MIT): 1D stacks with worst case, RSS, modified RSS and six-sigma analyses.
+* **[Statistical Tolerance Analysis and Synthesis with Python](https://github.com/EinmalmitProfis/Statistical-Tolerance-Analysis-and-Synthesis-with-Python)** (Python, MIT): the code of [Grohmann & Walter (2021)](https://doi.org/10.3390/app11094207), for fast Monte Carlo analysis on CPU or GPU and cost-driven synthesis of vector chains.
+* **[TolForge](https://github.com/JACHmecha/TolForge)** (Apache 2.0): stack-ups based on ASME Y14.5, with worst case, RSS and Monte Carlo.
+* **[OpenVariation](https://github.com/DoniVe174/openvariation)** (Python, Apache 2.0): 1D stack-ups today, with 3D analysis planned.
+* **[tolstack](https://github.com/aevyrie/tolstack)** (MIT): 1D tolerance analysis for mechanical engineers.
+
+Do you know of another open-source tool that belongs here? Please [open an issue](https://github.com/Kramer84/otaf/issues).
 
 ## Roadmap
 
